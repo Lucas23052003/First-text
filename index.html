@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="fil">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CommaGo</title>
 <style>
 
-      /* ===== TASK REMINDER BANNER ===== */
+  /* ===== TASK REMINDER BANNER ===== */
   .task-reminder {
-    background: rgba(255, 215, 0, 0.15); /* အဝါရောင် ဖျော့ဖျော့ */
+    background: rgba(139, 92, 246, 0.15);
     border: 1px solid var(--lime);
     border-radius: 12px;
     padding: 12px 16px;
@@ -19,278 +19,570 @@
     animation: pulse 2s infinite;
   }
   @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4); }
-    70% { box-shadow: 0 0 0 10px rgba(255, 215, 0, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+    0% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(139, 92, 246, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0); }
   }
   .task-reminder-text { font-size: 13px; color: #fff; font-weight: bold; }
-  .task-reminder-btn { background: var(--lime); color: #000; border: none; padding: 6px 12px; border-radius: 8px; font-weight: bold; font-size: 12px; cursor: pointer; }
+  .task-reminder-btn { background: var(--lime); color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-weight: bold; font-size: 12px; cursor: pointer; }
 
   /* ===== RECENT ACTIVITY ===== */
   .recent-activity-card {
     margin: 16px;
-    background: #141414;
-    border: 1px solid #2a2a2a;
+    background: rgba(20, 14, 40, 0.72);
+    border: 1px solid rgba(139, 92, 246, 0.28);
     border-radius: 16px;
     padding: 16px;
+    backdrop-filter: blur(8px);
   }
-  .activity-title { font-size: 14px; font-weight: bold; color: var(--lime); margin-bottom: 12px; }
+  .activity-title { font-size: 14px; font-weight: bold; color: var(--violet-light); margin-bottom: 12px; }
   .activity-list { list-style: none; padding: 0; margin: 0; }
   .activity-item {
     display: flex;
     align-items: flex-start;
     gap: 10px;
     padding: 10px 0;
-    border-bottom: 1px dashed #2a2a2a;
+    border-bottom: 1px dashed rgba(139, 92, 246, 0.25);
   }
   .activity-item:last-child { border-bottom: none; padding-bottom: 0; }
   .activity-icon { font-size: 16px; }
   .activity-details { flex: 1; }
   .activity-text { font-size: 13px; color: #ccc; line-height: 1.4; }
   .activity-time { font-size: 10px; color: var(--text-muted); margin-top: 4px; }
-    
-    :root { 
-    --bg-color: #0a0a0a; 
-    --card-bg: #141414; 
-    --card-border: #2a2a2a; 
-    --lime: #FFD700; /* ⭐ အဝါရောင် (Philippine Yellow) သို့ ပြောင်းထားသည် */
-    --lime-dark: #FFA500;
-    --text-main: #ffffff; 
-    --text-muted: #888888; 
-    --danger: #ef4444; 
-    --success: #22c55e; 
-    --input-bg: #1f1f1f; 
+
+  :root {
+    --bg-color: #0a0616;
+    --card-bg: rgba(20, 14, 40, 0.72);
+    --card-border: rgba(139, 92, 246, 0.28);
+    --lime: #8b5cf6;          /* violet (formerly gold) */
+    --lime-dark: #7c3aed;
+    --violet-light: #c4b5fd;
+    --pink: #ec4899;
+    --blue: #3b82f6;
+    --cyan: #06b6d4;
+    --text-main: #ffffff;
+    --text-muted: #9a93b8;
+    --danger: #ef4444;
+    --success: #22c55e;
+    --input-bg: rgba(30, 22, 60, 0.7);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-  
-  html, body { 
-    margin: 0; padding: 0; 
+
+  html, body {
+    margin: 0; padding: 0;
     background-color: var(--bg-color);
-    /* ⭐ ဖိလစ်ပိုင်အလံ အရောင်များ (အပြာ၊ အနီ၊ အဝါ) ကို ဖျော့ဖျော့ Gradient အနေနဲ့ ထည့်ထားသည် */
-    background-image: 
-      radial-gradient(circle at 10% 20%, rgba(0, 56, 168, 0.2), transparent 40%), /* အပြာ */
-      radial-gradient(circle at 90% 80%, rgba(206, 17, 38, 0.2), transparent 40%),  /* အနီ */
-      radial-gradient(circle at 50% 50%, rgba(252, 209, 22, 0.05), transparent 50%); /* အဝါ */
-    background-attachment: fixed;
-    color: var(--text-main); 
-    min-height: 100vh; padding-bottom: 90px; 
+    color: var(--text-main);
+    min-height: 100vh; padding-bottom: 90px;
+    overflow-x: hidden;
   }
   .app { max-width: 640px; margin: 0 auto; position: relative; z-index: 1; }
-  
+
+  /* ===== Animated Rainbow Background ===== */
+  #bgAnim {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    background: linear-gradient(135deg, #0a0616, #140a2e, #1a0b3a, #0d1230, #0a0616);
+    background-size: 400% 400%;
+    animation: bgShift 18s ease infinite;
+  }
+  @keyframes bgShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  #bgAnim .orb {
+    position: absolute; border-radius: 50%; filter: blur(40px);
+    animation: floatOrb linear infinite;
+  }
+  #bgAnim .orb:nth-child(1) { width: 260px; height: 260px; left: -70px; top: 8%; background: radial-gradient(circle, rgba(139,92,246,0.55), transparent 70%); animation-duration: 20s; }
+  #bgAnim .orb:nth-child(2) { width: 200px; height: 200px; right: -50px; top: 50%; background: radial-gradient(circle, rgba(236,72,153,0.45), transparent 70%); animation-duration: 24s; animation-delay: -6s; }
+  #bgAnim .orb:nth-child(3) { width: 180px; height: 180px; left: 35%; bottom: -40px; background: radial-gradient(circle, rgba(6,182,212,0.4), transparent 70%); animation-duration: 28s; animation-delay: -12s; }
+  @keyframes floatOrb {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(40px, -50px) scale(1.15); }
+    100% { transform: translate(0, 0) scale(1); }
+  }
+  #bgAnim .dot {
+    position: absolute; width: 3px; height: 3px; border-radius: 50%;
+    background: #fff; box-shadow: 0 0 6px #c4b5fd;
+    animation: riseDot linear infinite;
+  }
+  @keyframes riseDot {
+    0%   { transform: translateY(0) scale(1); opacity: 0; }
+    10%  { opacity: .8; }
+    90%  { opacity: .8; }
+    100% { transform: translateY(-110vh) scale(.4); opacity: 0; }
+  }
+  #bgAnim .rainbow-wave {
+    position: absolute; inset: 0;
+    background: linear-gradient(120deg, transparent 30%, rgba(139,92,246,0.12) 45%, rgba(236,72,153,0.10) 55%, rgba(6,182,212,0.12) 65%, transparent 75%);
+    background-size: 300% 300%;
+    animation: waveMove 14s ease-in-out infinite;
+    mix-blend-mode: screen;
+  }
+  @keyframes waveMove {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Page fade-in */
+  .page { animation: pageFade .45s ease both; }
+  @keyframes pageFade {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
   .hidden { display: none !important; }
   .msg { padding: 10px; margin: 10px 0; border-radius: 8px; font-size: 13px; display: none; }
-  .err { background: #7f1d1d; color: #fecaca; display: block; }
-  .ok  { background: #14532d; color: #bbf7d0; display: block; }
+  .err { background: rgba(127,29,29,0.8); color: #fecaca; display: block; }
+  .ok  { background: rgba(20,83,45,0.8); color: #bbf7d0; display: block; }
 
-  /* ⭐ Splash Screen (App ဖွင့်ချင်း ပြမည့် မျက်နှာပြင်) */
+  /* Splash Screen */
   #splashScreen {
     position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background-color: #000; z-index: 99999;
+    background: radial-gradient(circle at 50% 40%, #1a0b3a, #0a0616 70%);
+    z-index: 99999;
     display: flex; justify-content: center; align-items: center;
     flex-direction: column; transition: opacity 0.5s ease;
   }
   .splash-logo {
-    font-size: 48px; font-weight: 900; color: var(--lime);
+    font-size: 48px; font-weight: 900;
+    background: linear-gradient(90deg, #c4b5fd, #f0abfc, #67e8f9);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
     letter-spacing: -2px; margin-bottom: 10px;
     animation: scaleUp 1s ease-out;
   }
-  .splash-text {
-    font-size: 14px; color: #888; letter-spacing: 1px;
-    animation: fadeIn 1.5s ease-out;
-  }
+  .splash-text { font-size: 14px; color: #9a93b8; letter-spacing: 1px; animation: fadeIn 1.5s ease-out; }
   @keyframes scaleUp { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
   @keyframes fadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
-  
-  #pageLoader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9999; display: flex; justify-content: center; align-items: center; flex-direction: column; color: var(--lime); font-weight: bold; }
-  .spinner { border: 4px solid rgba(255,255,255,0.1); border-left-color: var(--lime); border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin-bottom: 15px; }
+
+  #pageLoader {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(10,6,22,0.85); backdrop-filter: blur(6px); z-index: 9999;
+    display: flex; justify-content: center; align-items: center; flex-direction: column;
+    color: var(--violet-light); font-weight: bold;
+  }
+  .spinner {
+    border: 4px solid rgba(139,92,246,0.15);
+    border-top-color: var(--lime);
+    border-right-color: var(--pink);
+    border-radius: 50%; width: 42px; height: 42px;
+    animation: spin 1s linear infinite; margin-bottom: 15px;
+    box-shadow: 0 0 20px rgba(139,92,246,0.4);
+  }
   @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-  
+
   .toast-container { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 9999; display: flex; flex-direction: column; gap: 10px; width: 90%; max-width: 400px; pointer-events: none; }
-  .toast { background: #1f1f1f; border: 1px solid var(--lime); color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 14px; font-weight: bold; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.5); opacity: 0; transform: translateY(-20px); transition: all 0.3s ease; pointer-events: auto; }
+  .toast {
+    background: rgba(20,14,40,0.95);
+    border: 1px solid transparent;
+    background-image: linear-gradient(rgba(20,14,40,0.95), rgba(20,14,40,0.95)), linear-gradient(135deg, #8b5cf6, #ec4899, #06b6d4);
+    background-origin: border-box; background-clip: padding-box, border-box;
+    color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 14px; font-weight: bold; text-align: center;
+    box-shadow: 0 5px 25px rgba(139,92,246,0.4);
+    opacity: 0; transform: translateY(-20px); transition: all 0.3s ease; pointer-events: auto;
+  }
   .toast.show { opacity: 1; transform: translateY(0); }
-  .toast.error { border-color: var(--danger); }
-  
-  .top-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 16px 10px; }
-  .logo { font-size: 22px; font-weight: 900; color: var(--lime); letter-spacing: -1px; }
+  .toast.error { border-color: var(--danger); background-image: none; background: rgba(60,10,10,0.95); }
+
+  .top-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 16px 10px; gap: 10px; }
+  .logo {
+    font-size: 22px; font-weight: 900; letter-spacing: -1px;
+    background: linear-gradient(90deg, #c4b5fd, #f0abfc, #67e8f9);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
   .bell-icon { font-size: 24px; cursor: pointer; color: var(--text-main); position: relative; }
   .bell-badge { position: absolute; top: -5px; right: -5px; background: var(--danger); color: #fff; font-size: 10px; width: 18px; height: 18px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: bold; }
-  
-  .auth-wrap { padding: 40px 20px; max-width: 400px; margin: 0 auto; }
-  .auth-wrap h2 { text-align: center; color: var(--lime); margin-bottom: 20px; font-size: 28px; font-weight: 900; }
+
+  .auth-wrap { padding: 40px 20px; max-width: 400px; margin: 0 auto; position: relative; z-index: 1; animation: pageFade .45s ease both; }
+  .auth-wrap h2 {
+    text-align: center; margin-bottom: 20px; font-size: 28px; font-weight: 900;
+    background: linear-gradient(90deg, #c4b5fd, #f0abfc, #67e8f9);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
   .input-group { margin-bottom: 15px; }
-  .input-group input { width: 100%; padding: 16px; background: var(--input-bg); border: 1px solid var(--card-border); border-radius: 12px; color: var(--text-main); font-size: 14px; outline: none; }
-  .input-group input:focus { border-color: var(--lime); }
-  .btn-primary { width: 100%; padding: 16px; background: var(--lime); color: #000; border: none; border-radius: 12px; font-weight: 900; font-size: 16px; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; }
+  .input-group input {
+    width: 100%; padding: 16px; background: var(--input-bg);
+    border: 1px solid var(--card-border); border-radius: 12px;
+    color: var(--text-main); font-size: 14px; outline: none;
+    transition: border .2s ease, box-shadow .2s ease;
+  }
+  .input-group input:focus { border-color: var(--lime); box-shadow: 0 0 0 3px rgba(139,92,246,0.2); }
+  .btn-primary {
+    width: 100%; padding: 16px; border: none; border-radius: 12px; font-weight: 900; font-size: 16px; cursor: pointer;
+    color: #fff; text-transform: uppercase; letter-spacing: 1px;
+    background: linear-gradient(135deg, #7c3aed, #a855f7, #ec4899);
+    background-size: 200% 200%;
+    animation: btnGrad 6s ease infinite;
+    box-shadow: 0 6px 20px rgba(139,92,246,0.4);
+  }
+  @keyframes btnGrad {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
   .auth-link { text-align: center; margin-top: 15px; font-size: 13px; color: var(--text-muted); }
-  .auth-link a { color: var(--lime); text-decoration: none; font-weight: bold; }
+  .auth-link a { color: var(--violet-light); text-decoration: none; font-weight: bold; }
 
   /* Custom Confirm Modal */
-  .custom-confirm-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9999; display: flex; justify-content: center; align-items: center; padding: 20px; }
-  .custom-confirm-box { background: var(--card-bg); border: 1px solid var(--card-border); padding: 24px; border-radius: 16px; width: 100%; max-width: 340px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); animation: popIn 0.3s ease; }
+  .custom-confirm-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(6,3,16,0.85); backdrop-filter: blur(6px);
+    z-index: 9999; display: flex; justify-content: center; align-items: center; padding: 20px;
+    animation: pageFade .3s ease both;
+  }
+  .custom-confirm-box {
+    background: linear-gradient(160deg, rgba(35,22,70,0.98), rgba(16,10,36,0.98));
+    border: 1px solid rgba(139,92,246,0.4); padding: 24px; border-radius: 16px;
+    width: 100%; max-width: 340px; text-align: center;
+    box-shadow: 0 20px 60px rgba(88,28,135,0.6); animation: popIn 0.3s ease;
+  }
   @keyframes popIn { 0% { transform: scale(0.9); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-  .custom-confirm-box h3 { margin: 0 0 10px; color: var(--lime); font-size: 20px; font-weight: 800; }
+  .custom-confirm-box h3 {
+    margin: 0 0 10px; font-size: 20px; font-weight: 800;
+    background: linear-gradient(90deg, #c4b5fd, #f0abfc, #67e8f9);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
   .custom-confirm-box p { margin: 0 0 20px; color: #ccc; font-size: 14px; line-height: 1.5; }
   .custom-confirm-btns { display: flex; gap: 10px; }
   .custom-confirm-btns button { flex: 1; padding: 14px; border-radius: 10px; font-weight: 800; font-size: 14px; cursor: pointer; border: none; text-transform: uppercase; }
-  .btn-cf-cancel { background: #2a2a2a; color: #fff; }
-  .btn-cf-ok { background: var(--lime); color: #000; }
-    /* ===== HOME PAGE ===== */
-  .home-balance-card { margin: 16px; background: #141414; border: 1px solid #2a2a2a; border-radius: 24px; padding: 24px; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+  .btn-cf-cancel { background: #2a2a4a; color: #fff; }
+  .btn-cf-ok { background: var(--lime); color: #fff; }
+
+  /* ===== HOME PAGE ===== */
+  .home-balance-card {
+    margin: 16px; padding: 24px; position: relative; border-radius: 24px; overflow: hidden;
+    background: linear-gradient(145deg, rgba(40,24,80,0.85), rgba(16,10,36,0.9));
+    border: 1px solid rgba(139,92,246,0.35);
+    box-shadow: 0 10px 40px rgba(88,28,135,0.45), inset 0 1px 0 rgba(196,181,253,0.15);
+  }
+  .home-balance-card::before {
+    content: ''; position: absolute; inset: -2px; border-radius: 24px; padding: 1px;
+    background: linear-gradient(120deg, #8b5cf6, #ec4899, #06b6d4, #8b5cf6);
+    background-size: 300% 300%; animation: borderShift 8s linear infinite;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events: none; opacity: .7;
+  }
+  @keyframes borderShift { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
   .hbc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
-  .hbc-label { display: flex; align-items: center; gap: 5px; background: #1f1f1f; padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: bold; color: #ccc; text-transform: uppercase; }
+  .hbc-label {
+    display: flex; align-items: center; gap: 5px;
+    background: rgba(139,92,246,0.18); padding: 6px 12px; border-radius: 8px;
+    font-size: 11px; font-weight: bold; color: #d8cfff; text-transform: uppercase;
+  }
   .hbc-vip { text-align: right; }
-  .hbc-vip-title { font-size: 9px; color: var(--lime); text-transform: uppercase; margin-bottom: 2px; font-weight: bold; letter-spacing: 0.5px; }
-  .hbc-vip-level { font-size: 18px; font-weight: 900; color: var(--lime); }
+  .hbc-vip-title { font-size: 9px; color: var(--violet-light); text-transform: uppercase; margin-bottom: 2px; font-weight: bold; letter-spacing: 0.5px; }
+  .hbc-vip-level {
+    font-size: 18px; font-weight: 900;
+    background: linear-gradient(90deg, #c4b5fd, #f0abfc, #67e8f9);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
   .hbc-amount { font-size: 40px; font-weight: 900; color: #fff; margin-bottom: 5px; letter-spacing: -1px; }
   .hbc-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
   .hbc-frozen { background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); padding: 8px 12px; border-radius: 8px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; }
   .hbc-frozen label { font-size: 11px; color: #fca5a5; font-weight: bold; }
   .hbc-frozen div { font-size: 14px; color: var(--danger); font-weight: bold; }
-  .hbc-divider { height: 1px; background: #2a2a2a; margin: 15px 0; }
+  .hbc-divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(139,92,246,0.5), transparent); margin: 15px 0; }
   .hbc-stats { display: flex; justify-content: space-between; margin-bottom: 20px; }
   .hbc-stat { flex: 1; }
   .hbc-stat label { display: block; font-size: 10px; color: var(--text-muted); margin-bottom: 6px; }
   .hbc-stat div { font-size: 15px; font-weight: bold; color: #fff; }
-  .hbc-stat:not(:last-child) { border-right: 1px solid #2a2a2a; }
+  .hbc-stat:not(:last-child) { border-right: 1px solid rgba(139,92,246,0.25); }
   .hbc-stat:not(:first-child) { padding-left: 15px; }
   .hbc-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-  .hbc-btn { flex: 1; min-width: 45%; padding: 16px; border-radius: 16px; font-size: 14px; font-weight: 900; border: none; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 5px; text-transform: uppercase; letter-spacing: 0.5px; }
-  .hbc-btn-lime { background: var(--lime); color: #000; }
-  .hbc-btn-dark { background: #1f1f1f; color: #fff; border: 1px solid #333; }
+  .hbc-btn {
+    flex: 1; min-width: 45%; padding: 16px; border-radius: 16px;
+    font-size: 14px; font-weight: 900; border: none; cursor: pointer;
+    display: flex; justify-content: center; align-items: center; gap: 5px;
+    text-transform: uppercase; letter-spacing: 0.5px; transition: transform .15s ease;
+  }
+  .hbc-btn:active { transform: scale(.96); }
+  .hbc-btn-lime {
+    background: linear-gradient(135deg, #7c3aed, #a855f7, #ec4899);
+    background-size: 200% 200%; animation: btnGrad 6s ease infinite;
+    color: #fff; box-shadow: 0 6px 20px rgba(139,92,246,0.45);
+  }
+  .hbc-btn-dark { background: rgba(30,22,60,0.8); color: #e9e4ff; border: 1px solid rgba(139,92,246,0.35); }
 
   .section-header { display: flex; justify-content: space-between; align-items: center; padding: 0 16px; margin-top: 25px; margin-bottom: 15px; }
   .section-title { font-size: 18px; font-weight: 900; color: #fff; letter-spacing: -0.5px; }
-  .section-link { font-size: 11px; color: var(--lime); text-transform: uppercase; font-weight: bold; }
+  .section-link { font-size: 11px; color: var(--violet-light); text-transform: uppercase; font-weight: bold; }
   .qa-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 0 16px; }
-  .qa-card { background: #141414; border: 1px solid #2a2a2a; border-radius: 16px; padding: 15px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
-  .qa-icon { width: 40px; height: 40px; background: #1f1f1f; border-radius: 12px; display: flex; justify-content: center; align-items: center; color: var(--lime); font-size: 18px; border: 1px solid #333; }
+  .qa-card {
+    background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px;
+    padding: 15px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    cursor: pointer; backdrop-filter: blur(8px);
+    transition: transform .15s ease, box-shadow .25s ease, border-color .25s ease;
+    animation: cardFade .5s ease both;
+  }
+  .qa-card:nth-child(1) { animation-delay: .05s; }
+  .qa-card:nth-child(2) { animation-delay: .1s; }
+  .qa-card:nth-child(3) { animation-delay: .15s; }
+  .qa-card:nth-child(4) { animation-delay: .2s; }
+  @keyframes cardFade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .qa-card:hover { border-color: rgba(139,92,246,0.6); box-shadow: 0 0 18px rgba(139,92,246,0.35); }
+  .qa-card:active { transform: scale(.95); }
+  .qa-icon {
+    width: 40px; height: 40px; border-radius: 12px;
+    display: flex; justify-content: center; align-items: center; font-size: 18px;
+    background: linear-gradient(135deg, rgba(139,92,246,0.3), rgba(236,72,153,0.25));
+    border: 1px solid rgba(139,92,246,0.35); color: #e9e4ff;
+  }
   .qa-text { font-size: 10px; color: #fff; text-align: center; font-weight: bold; }
   .gain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 16px; }
-  .gain-card { background: #141414; border: 1px solid #2a2a2a; border-radius: 16px; padding: 15px; }
+  .gain-card {
+    background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 15px;
+    backdrop-filter: blur(8px); animation: cardFade .5s ease both;
+  }
   .gain-card label { display: block; font-size: 10px; color: var(--text-muted); margin-bottom: 5px; }
-  .gain-card div { font-size: 18px; font-weight: 900; color: var(--lime); }
+  .gain-card div {
+    font-size: 18px; font-weight: 900;
+    background: linear-gradient(90deg, #c4b5fd, #f0abfc, #67e8f9);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
 
   /* ===== ORDERS PAGE ===== */
   .order-tabs { display: flex; gap: 10px; overflow-x: auto; padding: 10px 16px 15px; }
   .order-tab { padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: bold; white-space: nowrap; border: 1px solid var(--card-border); background: transparent; color: var(--text-muted); cursor: pointer; }
-  .order-tab.active { background: var(--lime); color: #000; border-color: var(--lime); }
-  .order-card { background: #141414; border: 1px solid #2a2a2a; border-radius: 20px; padding: 15px; margin: 0 16px 12px; display: flex; gap: 15px; position: relative; cursor: pointer; }
-  .order-img { width: 80px; height: 80px; border-radius: 12px; object-fit: cover; border: 1px solid #333; }
+  .order-tab.active {
+    background: linear-gradient(135deg, #7c3aed, #a855f7, #ec4899);
+    color: #fff; border-color: transparent;
+    box-shadow: 0 4px 14px rgba(139,92,246,0.45);
+  }
+  .order-card {
+    background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px;
+    padding: 15px; margin: 0 16px 12px; display: flex; gap: 15px; position: relative; cursor: pointer;
+    backdrop-filter: blur(8px); animation: cardFade .5s ease both;
+    transition: border-color .25s ease, box-shadow .25s ease;
+  }
+  .order-card:hover { border-color: rgba(139,92,246,0.55); box-shadow: 0 0 18px rgba(139,92,246,0.28); }
+  .order-img { width: 80px; height: 80px; border-radius: 12px; object-fit: cover; border: 1px solid rgba(139,92,246,0.35); }
   .order-details { flex: 1; }
   .order-title { font-size: 14px; font-weight: bold; line-height: 1.4; margin-bottom: 4px; }
   .order-id { font-size: 10px; color: var(--text-muted); margin-bottom: 8px; }
-  .order-price { font-size: 16px; color: var(--lime); font-weight: 900; }
+  .order-price {
+    font-size: 16px; font-weight: 900;
+    background: linear-gradient(90deg, #c4b5fd, #f0abfc, #67e8f9);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
   .order-status { font-size: 11px; font-weight: bold; display: flex; align-items: center; gap: 5px; margin-top: 5px; color: var(--text-muted); }
-  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); }
-  .btn-order-action { width: calc(100% - 32px); margin: 0 16px 20px; padding: 16px; background: var(--lime); color: #000; border: none; border-radius: 16px; font-weight: 900; font-size: 16px; cursor: pointer; text-transform: uppercase; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+  .btn-order-action {
+    width: calc(100% - 32px); margin: 0 16px 20px; padding: 16px;
+    border: none; border-radius: 16px; font-weight: 900; font-size: 16px; cursor: pointer; text-transform: uppercase;
+    color: #fff;
+    background: linear-gradient(135deg, #7c3aed, #a855f7, #ec4899);
+    background-size: 200% 200%; animation: btnGrad 6s ease infinite;
+    box-shadow: 0 6px 20px rgba(139,92,246,0.4);
+  }
 
   /* ===== VIP PAGE ===== */
-  .vip-main-card { margin: 0 16px; background: #141414; border: 1px solid #2a2a2a; border-radius: 24px; padding: 24px; }
+  .vip-main-card {
+    margin: 0 16px; background: var(--card-bg); border: 1px solid rgba(139,92,246,0.4);
+    border-radius: 24px; padding: 24px; backdrop-filter: blur(8px);
+    box-shadow: 0 10px 40px rgba(88,28,135,0.4);
+    animation: cardFade .5s ease both;
+  }
   .vmc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; }
-  .vmc-level { font-size: 24px; font-weight: 900; color: var(--lime); }
-  .vmc-bonus { background: #1f1f1f; border: 1px solid #333; padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 900; color: var(--lime); text-align: right; }
+  .vmc-level {
+    font-size: 24px; font-weight: 900;
+    background: linear-gradient(90deg, #c4b5fd, #f0abfc, #67e8f9);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .vmc-bonus { background: rgba(139,92,246,0.2); border: 1px solid rgba(139,92,246,0.4); padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 900; color: var(--violet-light); text-align: right; }
   .vmc-bonus-label { font-size: 9px; text-transform: uppercase; display: block; margin-bottom: 2px; color: #aaa; }
   .vmc-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; }
-  .vmc-stats { display: flex; justify-content: space-around; text-align: center; margin-bottom: 24px; border-top: 1px solid #2a2a2a; border-bottom: 1px solid #2a2a2a; padding: 20px 0; }
+  .vmc-stats { display: flex; justify-content: space-around; text-align: center; margin-bottom: 24px; border-top: 1px solid rgba(139,92,246,0.25); border-bottom: 1px solid rgba(139,92,246,0.25); padding: 20px 0; }
   .vmc-stat div { font-size: 24px; font-weight: 900; color: #fff; }
   .vmc-stat label { font-size: 11px; color: var(--text-muted); font-weight: bold; }
   .vmc-avail { text-align: center; font-size: 14px; color: var(--text-muted); margin-bottom: 24px; }
-  .vmc-avail strong { display: block; font-size: 20px; color: var(--lime); margin-top: 5px; font-weight: 900; }
-  .vmc-start-btn { width: 100%; padding: 18px; background: var(--lime); color: #000; border: none; border-radius: 16px; font-weight: 900; font-size: 16px; cursor: pointer; text-transform: uppercase; }
-  .vip-rules { margin: 20px 16px; background: #141414; border: 1px solid #2a2a2a; border-radius: 16px; padding: 20px; }
-  .vip-rules h4 { margin: 0 0 10px; font-size: 12px; color: var(--lime); text-transform: uppercase; font-weight: 900; }
-  .vip-rules p { font-size: 12px; color: #aaa; line-height: 1.6; margin: 0 0 10px; }
+  .vmc-avail strong { display: block; font-size: 20px; color: #fff; margin-top: 5px; font-weight: 900; }
+  .vmc-start-btn {
+    width: 100%; padding: 18px; border: none; border-radius: 16px;
+    font-weight: 900; font-size: 16px; cursor: pointer; text-transform: uppercase; color: #fff;
+    background: linear-gradient(135deg, #7c3aed, #a855f7, #ec4899);
+    background-size: 200% 200%; animation: btnGrad 6s ease infinite;
+    box-shadow: 0 8px 24px rgba(139,92,246,0.5);
+  }
+  .vip-rules { margin: 20px 16px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 20px; backdrop-filter: blur(8px); }
+  .vip-rules h4 { margin: 0 0 10px; font-size: 12px; color: var(--violet-light); text-transform: uppercase; font-weight: 900; }
+  .vip-rules p { font-size: 12px; color: #b8b0d4; line-height: 1.6; margin: 0 0 10px; }
   .vip-rules p:last-child { margin-bottom: 0; }
 
   /* ===== FORMS (Request/Withdraw) ===== */
   .request-page, .withdraw-page { padding: 20px 16px; }
-  .request-card, .withdraw-card { background: #141414; border: 1px solid #2a2a2a; border-radius: 24px; padding: 24px; }
-  .request-card h3, .withdraw-card h3 { margin: 0 0 20px; font-size: 20px; color: var(--lime); text-align: center; font-weight: 900; }
+  .request-card, .withdraw-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 24px; padding: 24px; backdrop-filter: blur(8px); animation: cardFade .5s ease both; }
+  .request-card h3, .withdraw-card h3 {
+    margin: 0 0 20px; font-size: 20px; text-align: center; font-weight: 900;
+    background: linear-gradient(90deg, #c4b5fd, #f0abfc, #67e8f9);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
   .request-card label, .withdraw-card label { display: block; font-size: 12px; font-weight: bold; color: var(--text-muted); margin-bottom: 8px; margin-top: 15px; }
-  .request-card input, .withdraw-card input { width: 100%; padding: 16px; background: var(--input-bg); border: 1px solid var(--card-border); border-radius: 12px; color: #fff; font-size: 14px; outline: none; }
-  .request-card input:focus, .withdraw-card input:focus { border-color: var(--lime); }
-  .request-card .btn-submit, .withdraw-card .btn-submit { width: 100%; padding: 16px; background: var(--lime); color: #000; border: none; border-radius: 12px; font-weight: 900; font-size: 16px; margin-top: 24px; cursor: pointer; text-transform: uppercase; }
-  
-  .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; display: flex; justify-content: center; align-items: center; padding: 20px; }
-  .modal-content { background: #141414; width: 100%; max-width: 400px; border-radius: 24px; padding: 24px; border: 1px solid #2a2a2a; }
-  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid #2a2a2a; padding-bottom: 10px; }
-  .modal-title { font-size: 18px; font-weight: 900; color: var(--lime); }
-  .close-btn { background: #2a2a2a; border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 16px; }
+  .request-card input, .withdraw-card input {
+    width: 100%; padding: 16px; background: var(--input-bg);
+    border: 1px solid var(--card-border); border-radius: 12px; color: #fff; font-size: 14px; outline: none;
+    transition: border .2s ease, box-shadow .2s ease;
+  }
+  .request-card input:focus, .withdraw-card input:focus { border-color: var(--lime); box-shadow: 0 0 0 3px rgba(139,92,246,0.2); }
+  .request-card .btn-submit, .withdraw-card .btn-submit {
+    width: 100%; padding: 16px; border: none; border-radius: 12px;
+    font-weight: 900; font-size: 16px; margin-top: 24px; cursor: pointer; text-transform: uppercase; color: #fff;
+    background: linear-gradient(135deg, #7c3aed, #a855f7, #ec4899);
+    background-size: 200% 200%; animation: btnGrad 6s ease infinite;
+    box-shadow: 0 6px 20px rgba(139,92,246,0.4);
+  }
+
+  .modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(6,3,16,0.85); backdrop-filter: blur(6px);
+    z-index: 1000; display: flex; justify-content: center; align-items: center; padding: 20px;
+    animation: pageFade .3s ease both;
+  }
+  .modal-content {
+    background: linear-gradient(160deg, rgba(35,22,70,0.98), rgba(16,10,36,0.98));
+    width: 100%; max-width: 400px; border-radius: 24px; padding: 24px;
+    border: 1px solid rgba(139,92,246,0.4); box-shadow: 0 20px 60px rgba(88,28,135,0.6);
+  }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid rgba(139,92,246,0.25); padding-bottom: 10px; }
+  .modal-title {
+    font-size: 18px; font-weight: 900;
+    background: linear-gradient(90deg, #c4b5fd, #f0abfc, #67e8f9);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .close-btn { background: rgba(139,92,246,0.25); border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 16px; }
   .modal-item { display: flex; gap: 12px; margin-bottom: 15px; }
-  .modal-item img { width: 64px; height: 64px; border-radius: 12px; }
+  .modal-item img { width: 64px; height: 64px; border-radius: 12px; border: 1px solid rgba(139,92,246,0.35); }
   .modal-item-info { font-size: 13px; color: var(--text-muted); }
   .modal-row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 10px; }
-  .modal-row strong { color: var(--lime); }
-  .modal-total { border-top: 1px dashed #333; padding-top: 10px; margin-top: 10px; }
-  .modal-total .row2 { font-size: 20px; font-weight: 900; color: var(--lime); display: flex; justify-content: space-between; margin-top: 5px; }
+  .modal-row strong { color: var(--violet-light); }
+  .modal-total { border-top: 1px dashed rgba(139,92,246,0.4); padding-top: 10px; margin-top: 10px; }
+  .modal-total .row2 {
+    font-size: 20px; font-weight: 900; display: flex; justify-content: space-between; margin-top: 5px;
+    background: linear-gradient(90deg, #c4b5fd, #f0abfc, #67e8f9);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
   .modal-actions { display: flex; gap: 10px; margin-top: 20px; }
-  .btn-cancel { flex: 1; padding: 14px; background: #2a2a2a; color: #fff; border: none; border-radius: 12px; font-weight: bold; text-transform: uppercase; }
-  .btn-confirm { flex: 2; padding: 14px; background: var(--lime); color: #000; border: none; border-radius: 12px; font-weight: 900; text-transform: uppercase; }
-    /* ===== NOTIFICATIONS ===== */
+  .btn-cancel { flex: 1; padding: 14px; background: rgba(60,45,110,0.8); color: #fff; border: none; border-radius: 12px; font-weight: bold; text-transform: uppercase; cursor: pointer; }
+  .btn-confirm {
+    flex: 2; padding: 14px; border: none; border-radius: 12px; font-weight: 900; text-transform: uppercase; cursor: pointer; color: #fff;
+    background: linear-gradient(135deg, #7c3aed, #a855f7, #ec4899);
+    background-size: 200% 200%; animation: btnGrad 6s ease infinite;
+    box-shadow: 0 4px 16px rgba(139,92,246,0.4);
+  }
+
+  /* ===== NOTIFICATIONS ===== */
   .noti-page { padding: 20px 16px; }
-  .noti-card { background: #141414; border: 1px solid #2a2a2a; border-radius: 16px; padding: 16px; margin-bottom: 12px; }
-  .noti-title { font-size: 14px; font-weight: bold; color: var(--lime); margin-bottom: 5px; }
+  .noti-card {
+    background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px;
+    padding: 16px; margin-bottom: 12px; backdrop-filter: blur(8px);
+    animation: cardFade .5s ease both;
+  }
+  .noti-title { font-size: 14px; font-weight: bold; color: var(--violet-light); margin-bottom: 5px; }
   .noti-msg { font-size: 13px; color: #ccc; line-height: 1.5; }
   .noti-date { font-size: 10px; color: var(--text-muted); margin-top: 8px; text-align: right; }
-  
+
   /* ===== BOTTOM NAV ===== */
-  .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(10px); border-top: 1px solid #2a2a2a; display: flex; justify-content: space-around; padding: 12px 0 20px; z-index: 999; }
-  .nav-item { display: flex; flex-direction: column; align-items: center; color: #666; cursor: pointer; gap: 4px; }
-  .nav-item.active { color: var(--lime); }
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; width: 100%;
+    background: rgba(14,9,30,0.92); backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(139,92,246,0.35);
+    display: flex; justify-content: space-around; padding: 12px 0 20px; z-index: 999;
+  }
+  .nav-item { display: flex; flex-direction: column; align-items: center; color: #6b6288; cursor: pointer; gap: 4px; transition: color .2s ease; }
+  .nav-item.active { color: var(--violet-light); text-shadow: 0 0 10px rgba(139,92,246,0.7); }
   .nav-item.active .nav-icon { transform: translateY(-2px); transition: 0.3s; }
   .nav-icon { font-size: 20px; }
   .nav-text { font-size: 10px; font-weight: bold; }
 
   /* ===== CUSTOM WARNING MODAL ===== */
-  .custom-alert { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(5px); z-index: 2000; display: flex; justify-content: center; align-items: center; padding: 20px; }
-  .warning-box { background: #141414; border-radius: 24px; width: 100%; max-width: 360px; padding: 0; box-shadow: 0 20px 50px rgba(0,0,0,0.8); overflow: hidden; animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 1px solid #2a2a2a; }
+  .custom-alert {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(6,3,16,0.85); backdrop-filter: blur(5px);
+    z-index: 2000; display: flex; justify-content: center; align-items: center; padding: 20px;
+  }
+  .warning-box {
+    background: linear-gradient(160deg, rgba(35,22,70,0.98), rgba(16,10,36,0.98));
+    border-radius: 24px; width: 100%; max-width: 360px; padding: 0;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.8); overflow: hidden;
+    animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(139,92,246,0.4);
+  }
   @keyframes slideUp { 0% { transform: translateY(50px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
-  .warning-header { background: #7f1d1d; padding: 25px 20px 20px; text-align: center; position: relative; overflow: hidden; }
+  .warning-header { background: linear-gradient(135deg, #7c3aed, #a855f7, #ec4899); padding: 25px 20px 20px; text-align: center; position: relative; overflow: hidden; }
   .warning-icon-wrapper { width: 60px; height: 60px; background: rgba(255,255,255,0.15); border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 12px; border: 2px solid rgba(255,255,255,0.2); }
   .warning-icon { font-size: 32px; color: #fff; }
   .warning-title { font-size: 18px; font-weight: 900; color: #fff; margin: 0; }
   .warning-subtitle { font-size: 12px; color: rgba(255,255,255,0.8); margin-top: 5px; }
-  .warning-body { padding: 25px 25px 15px; background: #141414; }
+  .warning-body { padding: 25px 25px 15px; background: transparent; }
   .data-group { margin-bottom: 15px; }
   .data-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; font-size: 14px; color: #ccc; }
-  .data-row:not(:last-child) { border-bottom: 1px dashed #333; }
+  .data-row:not(:last-child) { border-bottom: 1px dashed rgba(139,92,246,0.25); }
   .data-label { color: #aaa; font-weight: 500; }
   .data-value { font-weight: 900; font-size: 15px; color: #fff; }
-  .data-value.highlight { color: var(--lime); }
+  .data-value.highlight { color: var(--violet-light); }
   .data-value.danger { color: var(--danger); font-size: 16px; }
-  .warning-footer { padding: 0 25px 25px; background: #141414; }
-  .warning-btn { width: 100%; padding: 16px; background: var(--lime); color: #000; border: none; border-radius: 14px; font-weight: 900; font-size: 15px; cursor: pointer; text-transform: uppercase; }
-  
+  .warning-footer { padding: 0 25px 25px; background: transparent; }
+  .warning-btn {
+    width: 100%; padding: 16px; border: none; border-radius: 14px;
+    font-weight: 900; font-size: 15px; cursor: pointer; text-transform: uppercase; color: #fff;
+    background: linear-gradient(135deg, #7c3aed, #a855f7, #ec4899);
+    background-size: 200% 200%; animation: btnGrad 6s ease infinite;
+  }
+
   /* ===== ACCOUNT PAGE ===== */
   .account-page { padding: 16px; }
-  .acc-profile-card { background: #141414; border: 1px solid #2a2a2a; border-radius: 24px; padding: 24px; margin-bottom: 16px; }
+  .acc-profile-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 24px; padding: 24px; margin-bottom: 16px; backdrop-filter: blur(8px); animation: cardFade .5s ease both; }
   .acc-profile-top { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
-  .acc-avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--lime); display: flex; justify-content: center; align-items: center; font-size: 28px; font-weight: 900; color: #000; }
+  .acc-avatar {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: linear-gradient(135deg, #7c3aed, #a855f7, #ec4899);
+    display: flex; justify-content: center; align-items: center; font-size: 28px; font-weight: 900; color: #fff;
+    box-shadow: 0 6px 20px rgba(139,92,246,0.5);
+  }
   .acc-profile-name { font-size: 20px; font-weight: 900; color: #fff; }
   .acc-profile-id { font-size: 12px; color: var(--text-muted); }
-  .acc-info-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px dashed #2a2a2a; font-size: 14px; }
+  .acc-info-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px dashed rgba(139,92,246,0.25); font-size: 14px; }
   .acc-info-row:last-child { border-bottom: none; }
   .acc-info-label { color: var(--text-muted); }
   .acc-info-value { color: #fff; font-weight: bold; }
-  .acc-info-value.lime { color: var(--lime); }
-  .acc-card { background: #141414; border: 1px solid #2a2a2a; border-radius: 20px; padding: 20px; margin-bottom: 12px; }
+  .acc-info-value.lime { color: var(--violet-light); }
+  .acc-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; padding: 20px; margin-bottom: 12px; backdrop-filter: blur(8px); animation: cardFade .5s ease both; }
   .acc-card-title { font-size: 12px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 10px; font-weight: bold; }
-  .acc-credit-score { font-size: 36px; font-weight: 900; color: var(--lime); }
+  .acc-credit-score {
+    font-size: 36px; font-weight: 900;
+    background: linear-gradient(90deg, #c4b5fd, #f0abfc, #67e8f9);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
   .acc-credit-hint { font-size: 12px; margin-top: 4px; }
   .acc-credit-hint.ok { color: var(--success); }
   .acc-credit-hint.bad { color: var(--danger); }
-  .acc-menu-item { display: flex; align-items: center; justify-content: space-between; padding: 18px; background: #141414; border: 1px solid #2a2a2a; border-radius: 16px; margin-bottom: 10px; cursor: pointer; }
+  .acc-menu-item {
+    display: flex; align-items: center; justify-content: space-between; padding: 18px;
+    background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px;
+    margin-bottom: 10px; cursor: pointer; backdrop-filter: blur(8px);
+    transition: border-color .25s ease, box-shadow .25s ease;
+  }
+  .acc-menu-item:hover { border-color: rgba(139,92,246,0.55); box-shadow: 0 0 18px rgba(139,92,246,0.28); }
   .acc-menu-left { display: flex; align-items: center; gap: 14px; }
-  .acc-menu-icon { font-size: 20px; background: #1f1f1f; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; border-radius: 10px; color: var(--lime); }
+  .acc-menu-icon {
+    font-size: 20px; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(139,92,246,0.3), rgba(236,72,153,0.25));
+    border: 1px solid rgba(139,92,246,0.35); color: #e9e4ff;
+  }
   .acc-menu-text { font-size: 15px; font-weight: bold; color: #fff; }
   .acc-menu-arrow { color: var(--text-muted); font-size: 20px; }
-  .acc-logout-btn { width: 100%; padding: 18px; margin-top: 10px; background: #2a2a2a; color: #ef4444; border: 1px solid #ef4444; border-radius: 16px; font-weight: 900; font-size: 15px; cursor: pointer; text-transform: uppercase; }
+  .acc-logout-btn {
+    width: 100%; padding: 18px; margin-top: 10px;
+    background: rgba(239,68,68,0.12); color: #ef4444; border: 1px solid #ef4444;
+    border-radius: 16px; font-weight: 900; font-size: 15px; cursor: pointer; text-transform: uppercase;
+  }
 
   /* ===== RECORDS ===== */
   .record-page { padding: 16px; }
-  .record-card { background: #141414; border: 1px solid #2a2a2a; border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+  .record-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 16px; margin-bottom: 12px; backdrop-filter: blur(8px); animation: cardFade .5s ease both; }
   .record-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-  .record-code { font-size: 13px; color: var(--lime); font-weight: 900; }
+  .record-code { font-size: 13px; color: var(--violet-light); font-weight: 900; }
   .record-status { font-size: 10px; font-weight: 900; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; }
   .record-status.pending { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
   .record-status.approved { background: rgba(34, 197, 94, 0.15); color: #22c55e; }
@@ -301,57 +593,112 @@
 
   /* ===== SETTINGS ===== */
   .settings-page { padding: 16px; }
-  .settings-card { background: #141414; border: 1px solid #2a2a2a; border-radius: 20px; padding: 20px; margin-bottom: 16px; }
-  .settings-card h4 { margin: 0 0 16px; font-size: 16px; color: var(--lime); font-weight: 900; }
+  .settings-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; padding: 20px; margin-bottom: 16px; backdrop-filter: blur(8px); animation: cardFade .5s ease both; }
+  .settings-card h4 {
+    margin: 0 0 16px; font-size: 16px; font-weight: 900;
+    background: linear-gradient(90deg, #c4b5fd, #f0abfc, #67e8f9);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
   .settings-card label { display: block; font-size: 12px; font-weight: bold; color: var(--text-muted); margin-bottom: 8px; margin-top: 12px; }
-  .settings-card input { width: 100%; padding: 14px; background: var(--input-bg); border: 1px solid var(--card-border); border-radius: 12px; color: #fff; font-size: 14px; outline: none; }
-  .settings-btn { width: 100%; padding: 14px; margin-top: 16px; background: var(--lime); color: #000; border: none; border-radius: 12px; font-weight: 900; font-size: 15px; cursor: pointer; text-transform: uppercase; }
+  .settings-card input {
+    width: 100%; padding: 14px; background: var(--input-bg);
+    border: 1px solid var(--card-border); border-radius: 12px; color: #fff; font-size: 14px; outline: none;
+    transition: border .2s ease, box-shadow .2s ease;
+  }
+  .settings-card input:focus { border-color: var(--lime); box-shadow: 0 0 0 3px rgba(139,92,246,0.2); }
+  .settings-btn {
+    width: 100%; padding: 14px; margin-top: 16px; border: none; border-radius: 12px;
+    font-weight: 900; font-size: 15px; cursor: pointer; text-transform: uppercase; color: #fff;
+    background: linear-gradient(135deg, #7c3aed, #a855f7, #ec4899);
+    background-size: 200% 200%; animation: btnGrad 6s ease infinite;
+    box-shadow: 0 6px 20px rgba(139,92,246,0.4);
+  }
   .lang-toggle { display: flex; gap: 10px; }
   .lang-btn { flex: 1; padding: 14px; border-radius: 12px; border: 1px solid var(--card-border); background: var(--input-bg); color: #fff; font-size: 14px; font-weight: bold; cursor: pointer; }
-  .lang-btn.active { background: var(--lime); color: #000; border-color: var(--lime); }
+  .lang-btn.active {
+    background: linear-gradient(135deg, #7c3aed, #a855f7, #ec4899);
+    color: #fff; border-color: transparent;
+    box-shadow: 0 4px 14px rgba(139,92,246,0.45);
+  }
 
   /* ===== SUPPORT CHAT ===== */
   .support-page { padding: 16px; display: flex; flex-direction: column; height: calc(100vh - 160px); }
-  .chat-box { flex: 1; border: 1px solid var(--card-border); background: #141414; border-radius: 20px; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; margin-bottom: 12px; }
+  .chat-box { flex: 1; border: 1px solid var(--card-border); background: var(--card-bg); border-radius: 20px; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; margin-bottom: 12px; backdrop-filter: blur(8px); }
   .chat-msg { margin-bottom: 12px; padding: 12px 16px; border-radius: 16px; max-width: 80%; font-size: 14px; line-height: 1.4; }
-  .chat-msg.user { background: #2a2a2a; color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
-  .chat-msg.admin { background: var(--lime); color: #000; align-self: flex-start; border-bottom-left-radius: 4px; }
+  .chat-msg.user { background: rgba(60,45,110,0.8); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+  .chat-msg.admin {
+    background: linear-gradient(135deg, #7c3aed, #a855f7, #ec4899);
+    color: #fff; align-self: flex-start; border-bottom-left-radius: 4px;
+  }
   .chat-time { font-size: 10px; opacity: 0.6; margin-top: 4px; text-align: right; }
   .chat-input-box { display: flex; gap: 10px; }
   .chat-input-box input { flex: 1; padding: 16px; border-radius: 16px; border: 1px solid var(--card-border); background: var(--input-bg); color: #fff; outline: none; font-size: 14px; }
-  .chat-send-btn { padding: 0 24px; background: var(--lime); color: #000; border: none; border-radius: 16px; font-weight: 900; font-size: 15px; cursor: pointer; }
+  .chat-send-btn {
+    padding: 0 24px; border: none; border-radius: 16px; font-weight: 900; font-size: 15px; cursor: pointer; color: #fff;
+    background: linear-gradient(135deg, #7c3aed, #a855f7, #ec4899);
+    background-size: 200% 200%; animation: btnGrad 6s ease infinite;
+    box-shadow: 0 6px 20px rgba(139,92,246,0.4);
+  }
+
+  /* ===== Responsive ===== */
+  @media (min-width: 768px) {
+    .app { max-width: 720px; }
+    .qa-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (min-width: 1024px) {
+    .app { max-width: 900px; }
+    .qa-grid { grid-template-columns: repeat(4, 1fr); }
+    .bottom-nav { max-width: 900px; left: 50%; transform: translateX(-50%); border-left: 1px solid rgba(139,92,246,0.35); border-right: 1px solid rgba(139,92,246,0.35); border-radius: 12px 12px 0 0; }
+  }
+  @media (max-width: 360px) {
+    .hbc-amount { font-size: 30px; }
+    .qa-text { font-size: 9px; }
+    .nav-text { font-size: 9px; }
+  }
+  @supports (padding: env(safe-area-inset-bottom)) {
+    .bottom-nav { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+    html, body { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
+  }
 </style>
 </head>
 <body>
 
-<!-- ⭐ Splash Screen (App ဖွင့်ချင်း ပြမည့် မျက်နှာပြင်) -->
+<!-- Animated Background -->
+<div id="bgAnim">
+  <div class="orb"></div>
+  <div class="orb"></div>
+  <div class="orb"></div>
+  <div class="rainbow-wave"></div>
+</div>
+
+<!-- Splash Screen -->
 <div id="splashScreen">
   <div class="splash-logo">CommaGo</div>
-  <div class="splash-text">Welcome to the future of earning</div>
+  <div class="splash-text" data-i18n="splashText">Welcome to the future of earning</div>
 </div>
 
 <div id="toastContainer" class="toast-container"></div>
-<div id="pageLoader"><div class="spinner"></div><div>Naglo-load...</div></div>
+<div id="pageLoader"><div class="spinner"></div><div data-i18n="loading">Loading...</div></div>
 <div id="authWrap" class="hidden">
   <div class="auth-wrap" id="loginBox">
     <h2>CommaGo</h2>
-    <div class="input-group"><input id="lPhone" placeholder="Numero ng Telepono" inputmode="tel"></div>
-    <div class="input-group"><input id="lPass" type="password" placeholder="Password"></div>
-    <button class="btn-primary" onclick="doLogin()">Mag-login</button>
+    <div class="input-group"><input id="lPhone" placeholder="Phone Number" data-i18n-ph="phonePlaceholder" inputmode="tel"></div>
+    <div class="input-group"><input id="lPass" type="password" placeholder="Password" data-i18n-ph="passwordPlaceholder"></div>
+    <button class="btn-primary" onclick="doLogin()" data-i18n="loginBtn">Login</button>
     <div id="lMsg" class="msg"></div>
-    <p class="auth-link">Wala pang account? <a href="#" onclick="showRegister();return false;">Magrehistro</a></p>
+    <p class="auth-link"><span data-i18n="noAccount">Don't have an account?</span> <a href="#" onclick="showRegister();return false;" data-i18n="registerLink">Register</a></p>
   </div>
 
   <div class="auth-wrap hidden" id="registerBox">
-    <h2>Magrehistro</h2>
-    <div class="input-group"><input id="rName" placeholder="Pangalan"></div>
-    <div class="input-group"><input id="rPhone" placeholder="Numero ng Telepono" inputmode="tel"></div>
-    <div class="input-group"><input id="rPass" type="password" placeholder="Password"></div>
-    <div class="input-group"><input id="rRepass" type="password" placeholder="Kumpirmahin ang Password"></div>
-    <div class="input-group"><input id="rRefCode" placeholder="Referral Code (Optional)" style="text-transform: uppercase;"></div>
-    <button class="btn-primary" onclick="doRegister()">Magrehistro</button>
+    <h2 data-i18n="registerTitle">Register</h2>
+    <div class="input-group"><input id="rName" placeholder="Name" data-i18n-ph="namePlaceholder"></div>
+    <div class="input-group"><input id="rPhone" placeholder="Phone Number" data-i18n-ph="phonePlaceholder" inputmode="tel"></div>
+    <div class="input-group"><input id="rPass" type="password" placeholder="Password" data-i18n-ph="passwordPlaceholder"></div>
+    <div class="input-group"><input id="rRepass" type="password" placeholder="Confirm Password" data-i18n-ph="confirmPasswordPlaceholder"></div>
+    <div class="input-group"><input id="rRefCode" placeholder="Referral Code (Optional)" data-i18n-ph="refCodePlaceholder" style="text-transform: uppercase;"></div>
+    <button class="btn-primary" onclick="doRegister()" data-i18n="registerBtn">Register</button>
     <div id="rMsg" class="msg"></div>
-    <p class="auth-link">May account na? <a href="#" onclick="showLogin();return false;">Mag-login</a></p>
+    <p class="auth-link"><span data-i18n="haveAccount">Already have an account?</span> <a href="#" onclick="showLogin();return false;" data-i18n="loginLink">Login</a></p>
   </div>
 </div>
 
@@ -364,79 +711,78 @@
     </div>
     <div class="home-balance-card">
       <div class="hbc-top">
-        <div class="hbc-label">💳 AKING BALANSE</div>
+        <div class="hbc-label">💳 <span data-i18n="myBalance">MY BALANCE</span></div>
         <div class="hbc-vip">
-          <div class="hbc-vip-title">ANTAS NG KASAPI</div>
+          <div class="hbc-vip-title" data-i18n="memberLevel">MEMBER LEVEL</div>
           <div class="hbc-vip-level" id="vipBadge">VIP</div>
         </div>
       </div>
       <div class="hbc-amount">₱ <span id="homeBalance">0</span></div>
-      <div class="hbc-sub">Total Balance</div>
+      <div class="hbc-sub" data-i18n="totalBalance">Total Balance</div>
       <div id="frozenDisplay" class="hbc-frozen hidden">
-        <label>🔒 Nakapirming Halaga (Frozen):</label>
+        <label>🔒 <span data-i18n="frozenAmount">Frozen Amount</span>:</label>
         <div>₱ <span id="homeFrozen">0</span></div>
       </div>
       <div class="hbc-divider"></div>
       <div class="hbc-stats">
-        <div class="hbc-stat"><label>Komisyon Ngayon</label><div id="homeComm">₱ 0</div></div>
-        <div class="hbc-stat"><label>Kita</label><div id="homeGain">₱ 0</div></div>
-        <div class="hbc-stat"><label>Kita Ngayon</label><div id="homeEarn">₱ 0</div></div>
+        <div class="hbc-stat"><label data-i18n="commissionToday">Commission Today</label><div id="homeComm">₱ 0</div></div>
+        <div class="hbc-stat"><label data-i18n="earnings">Earnings</label><div id="homeGain">₱ 0</div></div>
+        <div class="hbc-stat"><label data-i18n="earningsToday">Earnings Today</label><div id="homeEarn">₱ 0</div></div>
       </div>
       <div class="hbc-actions">
-        <button class="hbc-btn hbc-btn-lime" onclick="gotoPage('vip')">⚡ Simulan</button>
-        <button class="hbc-btn hbc-btn-dark" onclick="gotoPage('request')">📥 Mag-request</button>
-        <button class="hbc-btn hbc-btn-dark" onclick="gotoPage('withdraw')">💸 Mag-withdraw</button>
+        <button class="hbc-btn hbc-btn-lime" onclick="gotoPage('vip')">⚡ <span data-i18n="start">Start</span></button>
+        <button class="hbc-btn hbc-btn-dark" onclick="gotoPage('request')">📥 <span data-i18n="request">Request</span></button>
+        <button class="hbc-btn hbc-btn-dark" onclick="gotoPage('withdraw')">💸 <span data-i18n="withdraw">Withdraw</span></button>
       </div>
-        <div id="taskReminderBanner" class="task-reminder hidden">
-      <div class="task-reminder-text">⚠️ သင့်မှာ မပြီးသေးတဲ့ Order တစ်ခု ရှိနေပါတယ်။</div>
-      <button class="task-reminder-btn" onclick="gotoPage('orders')">သွားမယ်</button>
-    </div>
+      <div id="taskReminderBanner" class="task-reminder hidden">
+        <div class="task-reminder-text" data-i18n="taskReminderText">⚠️ You have an unfinished order.</div>
+        <button class="task-reminder-btn" onclick="gotoPage('orders')" data-i18n="goNow">Go now</button>
+      </div>
     </div>
 
     <div class="section-header">
-      <div class="section-title">Quick Actions</div>
-      <div class="section-link">MGA GINAGAWA</div>
+      <div class="section-title" data-i18n="quickActions">Quick Actions</div>
+      <div class="section-link" data-i18n="quickActionsUpper">QUICK ACTIONS</div>
     </div>
     <div class="qa-grid">
-      <div class="qa-card" onclick="gotoPage('request')"><div class="qa-icon">💰</div><div class="qa-text">Mag-request</div></div>
-      <div class="qa-card" onclick="gotoPage('withdraw')"><div class="qa-icon">💸</div><div class="qa-text">Mag-withdraw</div></div>
-      <div class="qa-card" onclick="gotoPage('support')"><div class="qa-icon">🎧</div><div class="qa-text">Support</div></div>
-      <div class="qa-card" onclick="gotoPage('notifications')"><div class="qa-icon">🔔</div><div class="qa-text">Abiso</div></div>
+      <div class="qa-card" onclick="gotoPage('request')"><div class="qa-icon">💰</div><div class="qa-text" data-i18n="request">Request</div></div>
+      <div class="qa-card" onclick="gotoPage('withdraw')"><div class="qa-icon">💸</div><div class="qa-text" data-i18n="withdraw">Withdraw</div></div>
+      <div class="qa-card" onclick="gotoPage('support')"><div class="qa-icon">🎧</div><div class="qa-text" data-i18n="support">Support</div></div>
+      <div class="qa-card" onclick="gotoPage('notifications')"><div class="qa-icon">🔔</div><div class="qa-text" data-i18n="alerts">Alerts</div></div>
     </div>
 
     <div class="section-header">
-      <div class="section-title">Statistics</div>
-      <div class="section-link">KITA NGAYON</div>
+      <div class="section-title" data-i18n="statistics">Statistics</div>
+      <div class="section-link" data-i18n="earningsTodayUpper">EARNINGS TODAY</div>
     </div>
     <div class="gain-grid">
-      <div class="gain-card"><label>Komisyon Ngayon</label><div id="gainCommDisplay">₱ 0</div></div>
-      <div class="gain-card"><label>Kita</label><div id="gainTotalDisplay">₱ 0</div></div>
+      <div class="gain-card"><label data-i18n="commissionToday">Commission Today</label><div id="gainCommDisplay">₱ 0</div></div>
+      <div class="gain-card"><label data-i18n="earnings">Earnings</label><div id="gainTotalDisplay">₱ 0</div></div>
     </div>
-        <!-- ⭐ Recent Activity -->
+    <!-- Recent Activity -->
     <div class="recent-activity-card">
-      <div class="activity-title">📋 Recent Activity</div>
+      <div class="activity-title" data-i18n="recentActivity">📋 Recent Activity</div>
       <ul class="activity-list" id="recentActivityList">
-        <li class="activity-item"><div class="activity-text" style="color:#888;">Loading activities...</div></li>
+        <li class="activity-item"><div class="activity-text" style="color:#888;" data-i18n="loadingActivities">Loading activities...</div></li>
       </ul>
     </div>
   </div>
-        
 
   <!-- PAGE 2: ORDERS -->
   <div id="page-orders" class="page hidden">
     <div class="top-header">
-      <div class="logo">Orders</div>
+      <div class="logo" data-i18n="orders">Orders</div>
       <div class="bell-icon" onclick="gotoPage('notifications')">🔔<span id="notiBadgeOrders" class="bell-badge hidden">0</span></div>
     </div>
-    <h2 style="margin: 0 0 10px 16px; font-size: 24px; font-weight: 900;">Active Task</h2>
+    <h2 style="margin: 0 0 10px 16px; font-size: 24px; font-weight: 900;" data-i18n="activeTask">Active Task</h2>
     <div class="order-tabs">
-      <div class="order-tab active">All Tasks</div>
-      <div class="order-tab">Pending</div>
-      <div class="order-tab">Completed</div>
+      <div class="order-tab active" data-i18n="taskTabAll">All Tasks</div>
+      <div class="order-tab" data-i18n="taskTabPending">Pending</div>
+      <div class="order-tab" data-i18n="taskTabCompleted">Completed</div>
     </div>
     <div style="padding: 0;">
       <div id="activeOrderContainer"></div>
-      <button id="btnConfirmOrder" class="btn-order-action hidden" onclick="checkPointsBeforeConfirm()">Confirm Order</button>
+      <button id="btnConfirmOrder" class="btn-order-action hidden" onclick="checkPointsBeforeConfirm()" data-i18n="confirmOrder">Confirm Order</button>
       <div id="completedOrderContainer"></div>
     </div>
   </div>
@@ -444,55 +790,56 @@
   <!-- PAGE 3: VIP -->
   <div id="page-vip" class="page hidden">
     <div class="top-header">
-      <div class="logo">Start Tasks</div>
+      <div class="logo" data-i18n="startTasks">Start Tasks</div>
       <div class="bell-icon" onclick="gotoPage('notifications')">🔔<span id="notiBadgeVip" class="bell-badge hidden">0</span></div>
     </div>
     <div style="padding: 0 16px; margin-top: 10px; display: flex; justify-content: space-between; align-items: center;">
       <div>
         <div style="font-size: 28px; font-weight: 900; color: #fff;">₱ <span id="vipPageBalance">0</span></div>
-        <div style="font-size: 12px; color: #888;">Available Balance</div>
+        <div style="font-size: 12px; color: #9a93b8;" data-i18n="availableBalance">Available Balance</div>
       </div>
-      <div style="width: 48px; height: 48px; background: var(--lime); border-radius: 14px; display: flex; justify-content: center; align-items: center; color: #000; font-size: 24px; font-weight: 900;">+</div>
+      <div style="width: 48px; height: 48px; background: linear-gradient(135deg,#7c3aed,#ec4899); border-radius: 14px; display: flex; justify-content: center; align-items: center; color: #fff; font-size: 24px; font-weight: 900; box-shadow: 0 4px 14px rgba(139,92,246,0.5);">+</div>
     </div>
     <div class="vip-main-card" style="margin-top:20px;">
       <div class="vmc-top">
         <div class="vmc-level" id="vipLevelDisplay">VIP</div>
-        <div class="vmc-bonus"><span class="vmc-bonus-label">Bonus</span><span id="vipBonusDisplay">₱ 0.00</span></div>
+        <div class="vmc-bonus"><span class="vmc-bonus-label" data-i18n="bonus">Bonus</span><span id="vipBonusDisplay">₱ 0.00</span></div>
       </div>
-      <div class="vmc-desc" id="vipCommissionInfo">Komisyon 1% | 5 Order</div>
+      <div class="vmc-desc" id="vipCommissionInfo">Commission 1% | 5 Orders</div>
       <div class="vmc-stats">
-        <div class="vmc-stat"><div id="vipTasksCompleted">0</div><label>Tapos na</label></div>
-        <div class="vmc-stat"><div id="vipTasksTotal">0</div><label>Lahat</label></div>
-        <div class="vmc-stat"><div id="vipTasksRemaining">0</div><label>Kulang</label></div>
+        <div class="vmc-stat"><div id="vipTasksCompleted">0</div><label data-i18n="completed">Completed</label></div>
+        <div class="vmc-stat"><div id="vipTasksTotal">0</div><label data-i18n="total">Total</label></div>
+        <div class="vmc-stat"><div id="vipTasksRemaining">0</div><label data-i18n="remaining">Remaining</label></div>
       </div>
       <div class="vmc-avail">
-        <span id="vipOrderCount">0</span><br>Bilang ng order
+        <span id="vipOrderCount">0</span><br><span data-i18n="orderCount">Order Count</span>
         <strong>₱ <span id="vipPageBalance2">0</span></strong>
-        Magagamit na balanse
+        <span data-i18n="availableBalance">Available Balance</span>
       </div>
-      <button class="vmc-start-btn" onclick="startNextTask()">SIMULAN ANG PAGKUHA NG ORDER</button>
+      <button class="vmc-start-btn" onclick="startNextTask()" data-i18n="startNextOrder">START TAKING ORDERS</button>
     </div>
     <div class="vip-rules">
-      <h4>MGA TAGUBILIN SA PAGKUMPLETO NG GAWAIN</h4>
-      <p>1. Sa loob ng parehong araw, kumpletuhin ang tatlong magkakasunod na gawain upang makakuha ng premyo na nagkakahalaga ng 8,800 TRY ✅ ✅</p>
-      <p>2. Pagkatapos mong matagumpay na makumpleto ang tatlong gawaing ito, magkakaroon ka ng pagkakataong maging isang full-time na empleyado. Ang mga full-time na empleyado ay babayaran ng fixed salary na 60,000 TRY sa unang araw ng bawat buwan ✅ ✅</p>
-      <p>3. Walang limitasyon sa pang-araw-araw na quota para sa mga full-time na posisyon. Mangyaring sundin nang mabuti ang mga ibinigay na tagubilin.</p>
+      <h4 data-i18n="taskRulesTitle">TASK COMPLETION RULES</h4>
+      <p data-i18n="rule1">1. Within the same day, complete three consecutive tasks to receive a reward worth 8,800 TRY ✅ ✅</p>
+      <p data-i18n="rule2">2. After successfully completing these three tasks, you will have the opportunity to become a full-time employee. Full-time employees are paid a fixed salary of 60,000 TRY on the first day of each month ✅ ✅</p>
+      <p data-i18n="rule3">3. There is no limit to the daily quota for full-time positions. Please follow the instructions carefully.</p>
     </div>
   </div>
-    <!-- PAGE 4: REQUEST -->
+
+  <!-- PAGE 4: REQUEST -->
   <div id="page-request" class="page hidden">
     <div class="top-header">
-      <div class="logo">Point Request</div>
+      <div class="logo" data-i18n="pointRequest">Point Request</div>
       <div class="bell-icon" onclick="gotoPage('notifications')">🔔<span id="notiBadgeRequest" class="bell-badge hidden">0</span></div>
     </div>
     <div class="request-page">
       <div class="request-card">
-        <h3>Request Points</h3>
-        <label>Pangalan:</label>
-        <input id="reqName" type="text" placeholder="Ilagay ang iyong pangalan">
-        <label>Halaga na Kailangan (₱):</label>
-        <input id="reqAmount" type="number" placeholder="Ilagay ang halaga">
-        <button class="btn-submit" onclick="submitPointRequest()">Isumite ang Kahilingan</button>
+        <h3 data-i18n="requestPoints">Request Points</h3>
+        <label data-i18n="nameLabel">Name:</label>
+        <input id="reqName" type="text" placeholder="Enter your name" data-i18n-ph="enterNamePlaceholder">
+        <label data-i18n="amountNeededLabel">Amount Needed (₱):</label>
+        <input id="reqAmount" type="number" placeholder="Enter amount" data-i18n-ph="enterAmountPlaceholder">
+        <button class="btn-submit" onclick="submitPointRequest()" data-i18n="submitRequest">Submit Request</button>
       </div>
     </div>
   </div>
@@ -500,23 +847,23 @@
   <!-- PAGE 5: WITHDRAW -->
   <div id="page-withdraw" class="page hidden">
     <div class="top-header">
-      <div class="logo">Withdraw</div>
+      <div class="logo" data-i18n="withdrawTitle">Withdraw</div>
       <div class="bell-icon" onclick="gotoPage('notifications')">🔔<span id="notiBadgeWithdraw" class="bell-badge hidden">0</span></div>
     </div>
     <div class="withdraw-page">
       <div class="withdraw-card">
-        <h3>Withdraw Points</h3>
-        <label>Pangalan:</label>
-        <input id="wdName" type="text" placeholder="Ilagay ang iyong pangalan">
-        <label>Pangalan ng Bangko:</label>
-        <input id="wdBank" type="text" placeholder="Halimbawa: BDO, BPI, GCash">
-        <label>Numero ng Account:</label>
-        <input id="wdAccNo" type="text" placeholder="Ilagay ang numero ng account">
-        <label>Halaga na Gustong I-withdraw (₱):</label>
-        <input id="wdAmount" type="number" placeholder="Ilagay ang halaga">
-        <label>Password:</label>
-        <input id="wdPass" type="password" placeholder="Ilagay ang iyong password">
-        <button class="btn-submit" onclick="submitWithdrawal()">Isumite ang Withdrawal</button>
+        <h3 data-i18n="withdrawPoints">Withdraw Points</h3>
+        <label data-i18n="nameLabel">Name:</label>
+        <input id="wdName" type="text" placeholder="Enter your name" data-i18n-ph="enterNamePlaceholder">
+        <label data-i18n="bankNameLabel">Bank Name:</label>
+        <input id="wdBank" type="text" placeholder="e.g. BDO, BPI, GCash" data-i18n-ph="bankPlaceholder">
+        <label data-i18n="accountNumberLabel">Account Number:</label>
+        <input id="wdAccNo" type="text" placeholder="Enter account number" data-i18n-ph="accountPlaceholder">
+        <label data-i18n="withdrawAmountLabel">Amount to Withdraw (₱):</label>
+        <input id="wdAmount" type="number" placeholder="Enter amount" data-i18n-ph="enterAmountPlaceholder">
+        <label data-i18n="passwordLabel">Password:</label>
+        <input id="wdPass" type="password" placeholder="Enter your password" data-i18n-ph="enterPasswordPlaceholder">
+        <button class="btn-submit" onclick="submitWithdrawal()" data-i18n="submitWithdrawal">Submit Withdrawal</button>
       </div>
     </div>
   </div>
@@ -524,7 +871,7 @@
   <!-- PAGE 6: NOTIFICATIONS -->
   <div id="page-notifications" class="page hidden">
     <div class="top-header">
-      <div class="logo">Notifications</div>
+      <div class="logo" data-i18n="notificationsTitle">Notifications</div>
       <div class="bell-icon" onclick="gotoPage('home')">🔙</div>
     </div>
     <div class="noti-page" id="notiContainer"></div>
@@ -533,7 +880,7 @@
   <!-- PAGE 7: ACCOUNT -->
   <div id="page-account" class="page hidden">
     <div class="top-header">
-      <div class="logo">Profile</div>
+      <div class="logo" data-i18n="profileTitle">Profile</div>
       <div class="bell-icon" onclick="gotoPage('notifications')">🔔<span class="bell-badge hidden">0</span></div>
     </div>
     <div class="account-page">
@@ -545,98 +892,99 @@
             <div class="acc-profile-id" id="accUserId">ID: -</div>
           </div>
         </div>
-        <div class="acc-info-row"><span class="acc-info-label">Phone Number</span><span class="acc-info-value" id="accUserPhone">-</span></div>
-        <div class="acc-info-row"><span class="acc-info-label">VIP Level</span><span class="acc-info-value lime" id="accUserVip">VIP</span></div>
-        <div class="acc-info-row"><span class="acc-info-label">Total Main Points</span><span class="acc-info-value lime">₱ <span id="accUserPoints">0</span></span></div>
+        <div class="acc-info-row"><span class="acc-info-label" data-i18n="phoneNumber">Phone Number</span><span class="acc-info-value" id="accUserPhone">-</span></div>
+        <div class="acc-info-row"><span class="acc-info-label" data-i18n="vipLevel">VIP Level</span><span class="acc-info-value lime" id="accUserVip">VIP</span></div>
+        <div class="acc-info-row"><span class="acc-info-label" data-i18n="totalMainPoints">Total Main Points</span><span class="acc-info-value lime">₱ <span id="accUserPoints">0</span></span></div>
       </div>
       <div class="acc-card">
-        <div class="acc-card-title">Credit Score</div>
+        <div class="acc-card-title" data-i18n="creditScore">Credit Score</div>
         <div class="acc-credit-score" id="accCreditScore">100</div>
-        <div class="acc-credit-hint" id="accCreditHint">Maayos ang iyong credit score.</div>
+        <div class="acc-credit-hint" id="accCreditHint">Your credit score is healthy.</div>
       </div>
-      <div class="acc-card" style="background: #1f1f1f; border-color: var(--lime);">
-        <div class="acc-card-title" style="color: var(--lime);">Referral Code</div>
+      <div class="acc-card" style="background: rgba(139,92,246,0.12); border-color: var(--lime);">
+        <div class="acc-card-title" style="color: var(--violet-light);" data-i18n="referralCode">Referral Code</div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
           <div style="font-size: 22px; font-weight: 900; color: #fff; letter-spacing: 2px;" id="accRefCode">-</div>
-          <button onclick="copyRefCode()" style="padding: 8px 20px; background: var(--lime); color: #000; border: none; border-radius: 10px; font-weight: 900; font-size: 13px;">Copy</button>
+          <button onclick="copyRefCode()" style="padding: 8px 20px; background: var(--lime); color: #fff; border: none; border-radius: 10px; font-weight: 900; font-size: 13px;" data-i18n="copy">Copy</button>
         </div>
       </div>
 
-      <div class="acc-menu-item" onclick="gotoPage('support')"><div class="acc-menu-left"><div class="acc-menu-icon">🎧</div><div class="acc-menu-text">Customer Support</div></div><div class="acc-menu-arrow">›</div></div>
-      <div class="acc-menu-item" onclick="gotoPage('request-record')"><div class="acc-menu-left"><div class="acc-menu-icon">📄</div><div class="acc-menu-text">Point Request Record</div></div><div class="acc-menu-arrow">›</div></div>
-      <div class="acc-menu-item" onclick="gotoPage('withdraw-record')"><div class="acc-menu-left"><div class="acc-menu-icon">📄</div><div class="acc-menu-text">Withdraw Request Record</div></div><div class="acc-menu-arrow">›</div></div>
-      <div class="acc-menu-item" onclick="gotoPage('settings')"><div class="acc-menu-left"><div class="acc-menu-icon">⚙️</div><div class="acc-menu-text">Settings</div></div><div class="acc-menu-arrow">›</div></div>
-      <button class="acc-logout-btn" onclick="logout()">LOGOUT</button>
+      <div class="acc-menu-item" onclick="gotoPage('support')"><div class="acc-menu-left"><div class="acc-menu-icon">🎧</div><div class="acc-menu-text" data-i18n="customerSupport">Customer Support</div></div><div class="acc-menu-arrow">›</div></div>
+      <div class="acc-menu-item" onclick="gotoPage('request-record')"><div class="acc-menu-left"><div class="acc-menu-icon">📄</div><div class="acc-menu-text" data-i18n="pointRequestRecord">Point Request Record</div></div><div class="acc-menu-arrow">›</div></div>
+      <div class="acc-menu-item" onclick="gotoPage('withdraw-record')"><div class="acc-menu-left"><div class="acc-menu-icon">📄</div><div class="acc-menu-text" data-i18n="withdrawRequestRecord">Withdraw Request Record</div></div><div class="acc-menu-arrow">›</div></div>
+      <div class="acc-menu-item" onclick="gotoPage('settings')"><div class="acc-menu-left"><div class="acc-menu-icon">⚙️</div><div class="acc-menu-text" data-i18n="settings">Settings</div></div><div class="acc-menu-arrow">›</div></div>
+      <button class="acc-logout-btn" onclick="logout()" data-i18n="logout">LOGOUT</button>
     </div>
   </div>
 
   <!-- PAGE 8: POINT RECORD -->
   <div id="page-request-record" class="page hidden">
-    <div class="top-header"><div class="logo">Point Record</div><div class="bell-icon" onclick="gotoPage('account')">🔙</div></div>
+    <div class="top-header"><div class="logo" data-i18n="pointRecord">Point Record</div><div class="bell-icon" onclick="gotoPage('account')">🔙</div></div>
     <div class="record-page" id="pointRecordContainer"></div>
   </div>
 
   <!-- PAGE 9: WITHDRAW RECORD -->
   <div id="page-withdraw-record" class="page hidden">
-    <div class="top-header"><div class="logo">Withdraw Record</div><div class="bell-icon" onclick="gotoPage('account')">🔙</div></div>
+    <div class="top-header"><div class="logo" data-i18n="withdrawRecord">Withdraw Record</div><div class="bell-icon" onclick="gotoPage('account')">🔙</div></div>
     <div class="record-page" id="withdrawRecordContainer"></div>
   </div>
 
   <!-- PAGE 10: SETTINGS -->
   <div id="page-settings" class="page hidden">
-    <div class="top-header"><div class="logo">Settings</div><div class="bell-icon" onclick="gotoPage('account')">🔙</div></div>
+    <div class="top-header"><div class="logo" data-i18n="settings">Settings</div><div class="bell-icon" onclick="gotoPage('account')">🔙</div></div>
     <div class="settings-page">
       <div class="settings-card">
-        <h4>Language / Wika</h4>
+        <h4 data-i18n="languageTitle">Language</h4>
         <div class="lang-toggle">
-          <button class="lang-btn active" id="btnLangFil" onclick="changeLanguage('fil')">Filipino</button>
-          <button class="lang-btn" id="btnLangEng" onclick="changeLanguage('en')">English</button>
+          <button class="lang-btn active" id="btnLangEng" onclick="changeLanguage('en')">English</button>
+          <button class="lang-btn" id="btnLangMy" onclick="changeLanguage('my')">မြန်မာ</button>
         </div>
       </div>
       <div class="settings-card">
-        <h4>Change Username</h4>
-        <label>New Username:</label>
-        <input id="setNewName" type="text" placeholder="Enter new name">
-        <button class="settings-btn" onclick="submitChangeName()">Save Username</button>
+        <h4 data-i18n="changeUsernameTitle">Change Username</h4>
+        <label data-i18n="newUsernameLabel">New Username:</label>
+        <input id="setNewName" type="text" placeholder="Enter new name" data-i18n-ph="enterNewNamePlaceholder">
+        <button class="settings-btn" onclick="submitChangeName()" data-i18n="saveUsername">Save Username</button>
       </div>
       <div class="settings-card">
-        <h4>Change Password</h4>
-        <label>Old Password:</label>
-        <input id="setOldPass" type="password" placeholder="Enter old password">
-        <label>New Password:</label>
-        <input id="setNewPass" type="password" placeholder="Enter new password">
-        <button class="settings-btn" onclick="submitChangePassword()">Save Password</button>
+        <h4 data-i18n="changePasswordTitle">Change Password</h4>
+        <label data-i18n="oldPasswordLabel">Old Password:</label>
+        <input id="setOldPass" type="password" placeholder="Enter old password" data-i18n-ph="enterOldPasswordPlaceholder">
+        <label data-i18n="newPasswordLabel">New Password:</label>
+        <input id="setNewPass" type="password" placeholder="Enter new password" data-i18n-ph="enterNewPasswordPlaceholder">
+        <button class="settings-btn" onclick="submitChangePassword()" data-i18n="savePassword">Save Password</button>
       </div>
     </div>
   </div>
 
   <!-- PAGE 11: SUPPORT CHAT -->
   <div id="page-support" class="page hidden">
-    <div class="top-header"><div class="logo">Support Chat</div><div class="bell-icon" onclick="gotoPage('home')">🔙</div></div>
+    <div class="top-header"><div class="logo" data-i18n="supportChatTitle">Support Chat</div><div class="bell-icon" onclick="gotoPage('home')">🔙</div></div>
     <div class="support-page">
       <div class="chat-box" id="userChatBox"></div>
       <div class="chat-input-box">
-        <input id="userChatInput" type="text" placeholder="Type your message...">
-        <button class="chat-send-btn" onclick="sendUserChat()">Send</button>
+        <input id="userChatInput" type="text" placeholder="Type your message..." data-i18n-ph="typeMessagePlaceholder">
+        <button class="chat-send-btn" onclick="sendUserChat()" data-i18n="send">Send</button>
       </div>
     </div>
   </div>
-    <!-- BOTTOM NAV -->
+
+  <!-- BOTTOM NAV -->
   <div class="bottom-nav">
     <div class="nav-item" onclick="gotoPage('home')" id="nav-home">
-      <div class="nav-icon">🏠</div><div class="nav-text">HOME</div>
+      <div class="nav-icon">🏠</div><div class="nav-text" data-i18n="home">HOME</div>
     </div>
     <div class="nav-item" onclick="gotoPage('orders')" id="nav-orders">
-      <div class="nav-icon">🧾</div><div class="nav-text">ORDERS</div>
+      <div class="nav-icon">🧾</div><div class="nav-text" data-i18n="ordersNav">ORDERS</div>
     </div>
     <div class="nav-item" onclick="gotoPage('vip')" id="nav-vip">
-      <div class="nav-icon">⚖️</div><div class="nav-text">START</div>
+      <div class="nav-icon">⚖️</div><div class="nav-text" data-i18n="vipNav">START</div>
     </div>
     <div class="nav-item" onclick="gotoPage('notifications')" id="nav-support">
-      <div class="nav-icon">🎧</div><div class="nav-text">ALERTS</div>
+      <div class="nav-icon">🎧</div><div class="nav-text" data-i18n="notiNav">ALERTS</div>
     </div>
     <div class="nav-item" onclick="gotoPage('account')" id="nav-account">
-      <div class="nav-icon">👤</div><div class="nav-text">PROFILE</div>
+      <div class="nav-icon">👤</div><div class="nav-text" data-i18n="accountNav">PROFILE</div>
     </div>
   </div>
 </div>
@@ -645,28 +993,28 @@
 <div id="orderConfirmModal" class="modal-overlay hidden">
   <div class="modal-content">
     <div class="modal-header">
-      <div class="modal-title">Confirm Order</div>
+      <div class="modal-title" data-i18n="confirmOrderTitle">Confirm Order</div>
       <button class="close-btn" onclick="closeOrderModal()">✕</button>
     </div>
     <div class="modal-item">
       <img id="omImg" src="" alt="">
       <div class="modal-item-info">
         <div style="color:#fff; font-weight:900; margin-bottom:4px;" id="omTitle">Loading...</div>
-        <div>Task No: <span id="omIndex">...</span></div>
+        <div><span data-i18n="taskNo">Task No</span>: <span id="omIndex">...</span></div>
       </div>
     </div>
-    <div class="modal-row"><span>Presyo</span> <span>₱ <span id="omPrice">0</span></span></div>
-    <div class="modal-row"><span>Bilang ng produkto</span> <span>1</span></div>
-    <div class="modal-row"><span>Kabuuang halaga</span> <span>₱ <span id="omTotal">0</span></span></div>
+    <div class="modal-row"><span data-i18n="price">Price</span> <span>₱ <span id="omPrice">0</span></span></div>
+    <div class="modal-row"><span data-i18n="productCount">Product Count</span> <span>1</span></div>
+    <div class="modal-row"><span data-i18n="totalAmount">Total Amount</span> <span>₱ <span id="omTotal">0</span></span></div>
     <div class="modal-total">
-      <div style="font-size:12px; color:#aaa;">Komisyon (Random)</div>
+      <div style="font-size:12px; color:#aaa;" data-i18n="commissionRandom">Commission (Random)</div>
       <div class="row2">₱ <span id="omComm">0</span></div>
     </div>
-    <div class="modal-row" style="margin-top: 15px;"><span>PIN ng order</span> <span></span></div>
-    <input type="password" placeholder="Enter PIN" style="width:100%; padding:14px; background:#1f1f1f; border:1px solid #333; border-radius:12px; color:#fff; margin-top:5px; outline:none;">
+    <div class="modal-row" style="margin-top: 15px;"><span data-i18n="orderPin">Order PIN</span> <span></span></div>
+    <input type="password" placeholder="Enter PIN" data-i18n-ph="enterPinPlaceholder" style="width:100%; padding:14px; background:rgba(30,22,60,0.7); border:1px solid rgba(139,92,246,0.4); border-radius:12px; color:#fff; margin-top:5px; outline:none;">
     <div class="modal-actions">
-      <button class="btn-cancel" onclick="closeOrderModal()">Cancel</button>
-      <button class="btn-confirm" onclick="submitOrder()">Confirm</button>
+      <button class="btn-cancel" onclick="closeOrderModal()" data-i18n="cancel">Cancel</button>
+      <button class="btn-confirm" onclick="submitOrder()" data-i18n="confirm">Confirm</button>
     </div>
   </div>
 </div>
@@ -676,24 +1024,24 @@
   <div class="warning-box">
     <div class="warning-header">
       <div class="warning-icon-wrapper"><span class="warning-icon">⚠️</span></div>
-      <h3 class="warning-title">Mahal na customer</h3>
-      <p class="warning-subtitle">Isang bihirang abiso ng sistema</p>
+      <h3 class="warning-title" data-i18n="warningTitle">Dear customer</h3>
+      <p class="warning-subtitle" data-i18n="warningSubtitle">A rare system notice</p>
     </div>
     <div class="warning-body">
       <div class="data-group">
-        <div class="data-row"><span class="data-label">Dami ng Produkto</span><span class="data-value" id="infoReqPoints">₱0.00</span></div>
-        <div class="data-row"><span class="data-label">Natitirang balanse</span><span class="data-value" id="infoCurrentPoints">₱0.00</span></div>
+        <div class="data-row"><span class="data-label" data-i18n="requiredPoints">Required Points</span><span class="data-value" id="infoReqPoints">₱0.00</span></div>
+        <div class="data-row"><span class="data-label" data-i18n="currentBalance">Current Balance</span><span class="data-value" id="infoCurrentPoints">₱0.00</span></div>
       </div>
       <div class="data-group" style="margin-top: 20px;">
-        <div class="data-row"><span class="data-label" style="color: #fca5a5;">Kinakailangang halaga</span><span class="data-value danger" id="infoMissingPoints">₱0.00</span></div>
+        <div class="data-row"><span class="data-label" style="color: #fca5a5;" data-i18n="missingAmount">Missing Amount</span><span class="data-value danger" id="infoMissingPoints">₱0.00</span></div>
       </div>
       <div class="data-group" style="margin-top: 20px;">
-        <div class="data-row"><span class="data-label">Halaga ng komisyon</span><span class="data-value highlight" id="infoCommission">₱0.00</span></div>
-        <div class="data-row"><span class="data-label">Kabuuang suma</span><span class="data-value highlight" id="infoTotalPoints">₱0.00</span></div>
+        <div class="data-row"><span class="data-label" data-i18n="commissionAmount">Commission Amount</span><span class="data-value highlight" id="infoCommission">₱0.00</span></div>
+        <div class="data-row"><span class="data-label" data-i18n="totalSum">Total Sum</span><span class="data-value highlight" id="infoTotalPoints">₱0.00</span></div>
       </div>
     </div>
     <div class="warning-footer">
-      <button class="warning-btn" onclick="goToPointRequest()">OK, Mag-request ng Points</button>
+      <button class="warning-btn" onclick="goToPointRequest()" data-i18n="okRequestPoints">OK, Request Points</button>
     </div>
   </div>
 </div>
@@ -704,14 +1052,14 @@
     <h3 id="cfTitle">Confirm</h3>
     <p id="cfMsg">Are you sure?</p>
     <div class="custom-confirm-btns">
-      <button class="btn-cf-cancel" onclick="closeCustomConfirm()">Cancel</button>
+      <button class="btn-cf-cancel" onclick="closeCustomConfirm()" data-i18n="cancel">Cancel</button>
       <button class="btn-cf-ok" id="cfOkBtn">OK</button>
     </div>
   </div>
 </div>
 
 <script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbwM0fTSH3KilMBaRBTbdmHDyVN_EZxL7YdIEbhkXPbZMk2FZPFpnAZpK9pI2EyQ-JqM/exec'; // ⚠️ သင့် URL ထည့်ပါ
+const API_URL = 'https://script.google.com/macros/s/AKfycbwM0fTSH3KilMBaRBTbdmHDyVN_EZxL7YdIEbhkXPbZMk2FZPFpnAZpK9pI2EyQ-JqM/exec';
 let CURRENT_USER = null;
 let AUTO_REFRESH_INTERVAL = null;
 let CURRENT_TASK_DATA = null;
@@ -720,24 +1068,293 @@ let MISSING_TOTAL_POINTS = 0;
 let UNREAD_NOTI_COUNT = 0;
 const LS_KEY = 'userSession';
 const SESSION_HOURS = 18;
+const LANG_KEY = 'appLang';
 
+// ================== i18n ==================
 const I18N = {
-  fil: { home:"HOME", orders:"ORDERS", vip:"START", noti:"ALERTS", account:"PROFILE" },
-  en:  { home:"HOME", orders:"ORDERS", vip:"START", noti:"ALERTS", account:"PROFILE" }
+  en: {
+    splashText: 'Welcome to the future of earning',
+    loading: 'Loading...',
+    phonePlaceholder: 'Phone Number',
+    passwordPlaceholder: 'Password',
+    loginBtn: 'Login',
+    noAccount: "Don't have an account?",
+    registerLink: 'Register',
+    registerTitle: 'Register',
+    namePlaceholder: 'Name',
+    confirmPasswordPlaceholder: 'Confirm Password',
+    refCodePlaceholder: 'Referral Code (Optional)',
+    registerBtn: 'Register',
+    haveAccount: 'Already have an account?',
+    loginLink: 'Login',
+    myBalance: 'MY BALANCE',
+    memberLevel: 'MEMBER LEVEL',
+    totalBalance: 'Total Balance',
+    frozenAmount: 'Frozen Amount',
+    commissionToday: 'Commission Today',
+    earnings: 'Earnings',
+    earningsToday: 'Earnings Today',
+    start: 'Start',
+    request: 'Request',
+    withdraw: 'Withdraw',
+    taskReminderText: '⚠️ You have an unfinished order.',
+    goNow: 'Go now',
+    quickActions: 'Quick Actions',
+    quickActionsUpper: 'QUICK ACTIONS',
+    support: 'Support',
+    alerts: 'Alerts',
+    statistics: 'Statistics',
+    earningsTodayUpper: 'EARNINGS TODAY',
+    recentActivity: '📋 Recent Activity',
+    loadingActivities: 'Loading activities...',
+    home: 'HOME',
+    orders: 'Orders',
+    ordersNav: 'ORDERS',
+    vipNav: 'START',
+    notiNav: 'ALERTS',
+    accountNav: 'PROFILE',
+    activeTask: 'Active Task',
+    taskTabAll: 'All Tasks',
+    taskTabPending: 'Pending',
+    taskTabCompleted: 'Completed',
+    confirmOrder: 'Confirm Order',
+    startTasks: 'Start Tasks',
+    availableBalance: 'Available Balance',
+    bonus: 'Bonus',
+    completed: 'Completed',
+    total: 'Total',
+    remaining: 'Remaining',
+    orderCount: 'Order Count',
+    startNextOrder: 'START TAKING ORDERS',
+    taskRulesTitle: 'TASK COMPLETION RULES',
+    rule1: '1. Within the same day, complete three consecutive tasks to receive a reward worth 8,800 TRY ✅ ✅',
+    rule2: '2. After successfully completing these three tasks, you will have the opportunity to become a full-time employee. Full-time employees are paid a fixed salary of 60,000 TRY on the first day of each month ✅ ✅',
+    rule3: '3. There is no limit to the daily quota for full-time positions. Please follow the instructions carefully.',
+    pointRequest: 'Point Request',
+    requestPoints: 'Request Points',
+    nameLabel: 'Name:',
+    enterNamePlaceholder: 'Enter your name',
+    amountNeededLabel: 'Amount Needed (₱):',
+    enterAmountPlaceholder: 'Enter amount',
+    submitRequest: 'Submit Request',
+    withdrawTitle: 'Withdraw',
+    withdrawPoints: 'Withdraw Points',
+    bankNameLabel: 'Bank Name:',
+    bankPlaceholder: 'e.g. BDO, BPI, GCash',
+    accountNumberLabel: 'Account Number:',
+    accountPlaceholder: 'Enter account number',
+    withdrawAmountLabel: 'Amount to Withdraw (₱):',
+    passwordLabel: 'Password:',
+    enterPasswordPlaceholder: 'Enter your password',
+    submitWithdrawal: 'Submit Withdrawal',
+    notificationsTitle: 'Notifications',
+    profileTitle: 'Profile',
+    phoneNumber: 'Phone Number',
+    vipLevel: 'VIP Level',
+    totalMainPoints: 'Total Main Points',
+    creditScore: 'Credit Score',
+    creditHealthy: 'Your credit score is healthy.',
+    creditLow: 'Credit score is below 90. Withdrawal is blocked.',
+    referralCode: 'Referral Code',
+    copy: 'Copy',
+    customerSupport: 'Customer Support',
+    pointRequestRecord: 'Point Request Record',
+    withdrawRequestRecord: 'Withdraw Request Record',
+    settings: 'Settings',
+    logout: 'LOGOUT',
+    pointRecord: 'Point Record',
+    withdrawRecord: 'Withdraw Record',
+    languageTitle: 'Language',
+    changeUsernameTitle: 'Change Username',
+    newUsernameLabel: 'New Username:',
+    enterNewNamePlaceholder: 'Enter new name',
+    saveUsername: 'Save Username',
+    changePasswordTitle: 'Change Password',
+    oldPasswordLabel: 'Old Password:',
+    enterOldPasswordPlaceholder: 'Enter old password',
+    newPasswordLabel: 'New Password:',
+    enterNewPasswordPlaceholder: 'Enter new password',
+    savePassword: 'Save Password',
+    supportChatTitle: 'Support Chat',
+    typeMessagePlaceholder: 'Type your message...',
+    send: 'Send',
+    confirmOrderTitle: 'Confirm Order',
+    taskNo: 'Task No',
+    price: 'Price',
+    productCount: 'Product Count',
+    totalAmount: 'Total Amount',
+    commissionRandom: 'Commission (Random)',
+    orderPin: 'Order PIN',
+    enterPinPlaceholder: 'Enter PIN',
+    cancel: 'Cancel',
+    confirm: 'Confirm',
+    warningTitle: 'Dear customer',
+    warningSubtitle: 'A rare system notice',
+    requiredPoints: 'Required Points',
+    currentBalance: 'Current Balance',
+    missingAmount: 'Missing Amount',
+    commissionAmount: 'Commission Amount',
+    totalSum: 'Total Sum',
+    okRequestPoints: 'OK, Request Points',
+    ok: 'OK'
+  },
+  my: {
+    splashText: 'ဝင်ငွေရှာဖွေရေး အနာဂတ်မှ ကြိုဆိုပါတယ်',
+    loading: 'ဖွင့်နေသည်...',
+    phonePlaceholder: 'ဖုန်းနံပါတ်',
+    passwordPlaceholder: 'စကားဝှက်',
+    loginBtn: 'ဝင်ရောက်ရန်',
+    noAccount: 'အကောင့်မရှိဘူးလား?',
+    registerLink: 'စာရင်းသွင်းရန်',
+    registerTitle: 'စာရင်းသွင်းရန်',
+    namePlaceholder: 'အမည်',
+    confirmPasswordPlaceholder: 'စကားဝှက် အတည်ပြုပါ',
+    refCodePlaceholder: 'ရည်ညွှန်းကုဒ် (မဖြစ်မနေမဟုတ်)',
+    registerBtn: 'စာရင်းသွင်းရန်',
+    haveAccount: 'အကောင့်ရှိပြီးသားလား?',
+    loginLink: 'ဝင်ရောက်ရန်',
+    myBalance: 'ကျွန်ုပ်၏ လက်ကျန်ငွေ',
+    memberLevel: 'အဖွဲ့ဝင်အဆင့်',
+    totalBalance: 'စုစုပေါင်း လက်ကျန်ငွေ',
+    frozenAmount: 'ပိတ်ထားသောငွေ',
+    commissionToday: 'ယနေ့ ကော်မရှင်',
+    earnings: 'ဝင်ငွေ',
+    earningsToday: 'ယနေ့ ဝင်ငွေ',
+    start: 'စတင်ရန်',
+    request: 'တောင်းခံရန်',
+    withdraw: 'ငွေထုတ်ရန်',
+    taskReminderText: '⚠️ သင့်တွင် မပြီးသေးသော အော်ဒါတစ်ခု ရှိနေပါသည်။',
+    goNow: 'သွားမည်',
+    quickActions: 'အမြန်လုပ်ဆောင်ချက်များ',
+    quickActionsUpper: 'အမြန်လုပ်ဆောင်ချက်များ',
+    support: 'အကူအညီ',
+    alerts: 'အသိပေးချက်',
+    statistics: 'စာရင်းအင်း',
+    earningsTodayUpper: 'ယနေ့ ဝင်ငွေ',
+    recentActivity: '📋 မကြာသေးမီ လုပ်ဆောင်ချက်များ',
+    loadingActivities: 'လုပ်ဆောင်ချက်များ ဖွင့်နေသည်...',
+    home: 'ပင်မ',
+    orders: 'အော်ဒါများ',
+    ordersNav: 'အော်ဒါ',
+    vipNav: 'စတင်',
+    notiNav: 'အသိပေး',
+    accountNav: 'ပရိုဖိုင်',
+    activeTask: 'လက်ရှိလုပ်ငန်း',
+    taskTabAll: 'လုပ်ငန်းအားလုံး',
+    taskTabPending: 'စောင့်ဆိုင်းနေဆဲ',
+    taskTabCompleted: 'ပြီးစီးပြီး',
+    confirmOrder: 'အော်ဒါ အတည်ပြုရန်',
+    startTasks: 'လုပ်ငန်း စတင်ရန်',
+    availableBalance: 'အသုံးပြုနိုင်သော လက်ကျန်ငွေ',
+    bonus: 'ဘောနပ်စ်',
+    completed: 'ပြီးစီး',
+    total: 'စုစုပေါင်း',
+    remaining: 'ကျန်ရှိ',
+    orderCount: 'အော်ဒါအရေအတွက်',
+    startNextOrder: 'အော်ဒါ စတင်ယူရန်',
+    taskRulesTitle: 'လုပ်ငန်းပြီးစီးရန် စည်းမျဉ်းများ',
+    rule1: '၁။ ထိုနေ့အတွင်း ဆက်တိုက်လုပ်ငန်း ၃ ခု ပြီးစီးပါက 8,800 TRY တန်ဖိုးရှိ ဆုကို ရရှိမည် ✅ ✅',
+    rule2: '၂။ ဤလုပ်ငန်း ၃ ခုကို အောင်မြင်စွာ ပြီးစီးပြီးနောက် အချိန်ပြည့်ဝန်ထမ်းဖြစ်ရန် အခွင့်အရေးရမည်။ အချိန်ပြည့်ဝန်ထမ်းများသည် လစဉ် ပထမနေ့တွင် 60,000 TRY ပုံသေလစာ ရရှိမည် ✅ ✅',
+    rule3: '၃။ အချိန်ပြည့်ရာထူးအတွက် နေ့စဉ်ခွဲတမ်း ကန့်သတ်ချက် မရှိပါ။ ပေးထားသော ညွှန်ကြားချက်များကို သေချာလိုက်နာပါ။',
+    pointRequest: 'အမှတ်တောင်းခံရန်',
+    requestPoints: 'အမှတ်များ တောင်းခံရန်',
+    nameLabel: 'အမည်:',
+    enterNamePlaceholder: 'သင့်အမည်ကို ထည့်ပါ',
+    amountNeededLabel: 'လိုအပ်သောငွေ (₱):',
+    enterAmountPlaceholder: 'ငွေပမာဏ ထည့်ပါ',
+    submitRequest: 'တောင်းခံမှု ပေးပို့ရန်',
+    withdrawTitle: 'ငွေထုတ်ရန်',
+    withdrawPoints: 'အမှတ်များ ထုတ်ယူရန်',
+    bankNameLabel: 'ဘဏ်အမည်:',
+    bankPlaceholder: 'ဥပမာ - BDO, BPI, GCash',
+    accountNumberLabel: 'အကောင့်နံပါတ်:',
+    accountPlaceholder: 'အကောင့်နံပါတ် ထည့်ပါ',
+    withdrawAmountLabel: 'ထုတ်ယူလိုသောငွေ (₱):',
+    passwordLabel: 'စကားဝှက်:',
+    enterPasswordPlaceholder: 'သင့်စကားဝှက်ကို ထည့်ပါ',
+    submitWithdrawal: 'ငွေထုတ်ယူမှု ပေးပို့ရန်',
+    notificationsTitle: 'အသိပေးချက်များ',
+    profileTitle: 'ပရိုဖိုင်',
+    phoneNumber: 'ဖုန်းနံပါတ်',
+    vipLevel: 'VIP အဆင့်',
+    totalMainPoints: 'စုစုပေါင်း အဓိကအမှတ်များ',
+    creditScore: 'ခရက်ဒစ်အမှတ်',
+    creditHealthy: 'သင့်ခရက်ဒစ်အမှတ် ကောင်းမွန်ပါသည်။',
+    creditLow: 'ခရက်ဒစ်အမှတ် ၉၀ အောက် နည်းနေပါသည်။ ငွေထုတ်ယူမှု ပိတ်ထားပါသည်။',
+    referralCode: 'ရည်ညွှန်းကုဒ်',
+    copy: 'ကူးယူရန်',
+    customerSupport: 'ဖောက်သည်ဝန်ဆောင်မှု',
+    pointRequestRecord: 'အမှတ်တောင်းခံမှု မှတ်တမ်း',
+    withdrawRequestRecord: 'ငွေထုတ်ယူမှု မှတ်တမ်း',
+    settings: 'ဆက်တင်များ',
+    logout: 'ထွက်ရန်',
+    pointRecord: 'အမှတ်မှတ်တမ်း',
+    withdrawRecord: 'ငွေထုတ်မှတ်တမ်း',
+    languageTitle: 'ဘာသာစကား',
+    changeUsernameTitle: 'အသုံးပြုသူအမည် ပြောင်းရန်',
+    newUsernameLabel: 'အသုံးပြုသူအမည်အသစ်:',
+    enterNewNamePlaceholder: 'အမည်အသစ် ထည့်ပါ',
+    saveUsername: 'အမည် သိမ်းဆည်းရန်',
+    changePasswordTitle: 'စကားဝှက် ပြောင်းရန်',
+    oldPasswordLabel: 'စကားဝှက်အဟောင်း:',
+    enterOldPasswordPlaceholder: 'စကားဝှက်အဟောင်း ထည့်ပါ',
+    newPasswordLabel: 'စကားဝှက်အသစ်:',
+    enterNewPasswordPlaceholder: 'စကားဝှက်အသစ် ထည့်ပါ',
+    savePassword: 'စကားဝှက် သိမ်းဆည်းရန်',
+    supportChatTitle: 'အကူအညီ ချတ်',
+    typeMessagePlaceholder: 'သင့်မက်ဆေ့ခ်ျ ရိုက်ပါ...',
+    send: 'ပို့ရန်',
+    confirmOrderTitle: 'အော်ဒါ အတည်ပြုရန်',
+    taskNo: 'လုပ်ငန်းနံပါတ်',
+    price: 'စျေးနှုန်း',
+    productCount: 'ထုတ်ကုန်အရေအတွက်',
+    totalAmount: 'စုစုပေါင်းငွေ',
+    commissionRandom: 'ကော်မရှင် (ကျပန်း)',
+    orderPin: 'အော်ဒါ PIN',
+    enterPinPlaceholder: 'PIN ထည့်ပါ',
+    cancel: 'ပယ်ဖျက်',
+    confirm: 'အတည်ပြု',
+    warningTitle: 'ချစ်ခင်ရသော ဖောက်သည်',
+    warningSubtitle: 'ရှားပါးသော စနစ်အသိပေးချက်',
+    requiredPoints: 'လိုအပ်သော အမှတ်များ',
+    currentBalance: 'လက်ရှိ လက်ကျန်ငွေ',
+    missingAmount: 'လိုနေသောငွေ',
+    commissionAmount: 'ကော်မရှင်ပမာဏ',
+    totalSum: 'စုစုပေါင်းပမာဏ',
+    okRequestPoints: 'အိုကေ၊ အမှတ်တောင်းခံရန်',
+    ok: 'အိုကေ'
+  }
 };
-let currentLang = localStorage.getItem('appLang') || 'fil';
 
-function applyLanguage() {
-  const dict = I18N[currentLang];
-  document.querySelectorAll('.nav-text').forEach((el, i) => {
-    const keys = ['home', 'orders', 'vip', 'noti', 'account'];
-    el.textContent = dict[keys[i]];
-  });
-  document.getElementById('btnLangFil').classList.toggle('active', currentLang === 'fil');
-  document.getElementById('btnLangEng').classList.toggle('active', currentLang === 'en');
+let currentLang = localStorage.getItem(LANG_KEY) || 'en';
+
+function t(key) {
+  return (I18N[currentLang] && I18N[currentLang][key]) || (I18N.en[key]) || key;
 }
+
+function applyLang() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    el.textContent = t(el.getAttribute('data-i18n'));
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    el.placeholder = t(el.getAttribute('data-i18n-ph'));
+  });
+  document.documentElement.lang = currentLang;
+  const btnEng = document.getElementById('btnLangEng');
+  const btnMy = document.getElementById('btnLangMy');
+  if (btnEng) btnEng.classList.toggle('active', currentLang === 'en');
+  if (btnMy) btnMy.classList.toggle('active', currentLang === 'my');
+  if (CURRENT_USER) {
+    updateUI();
+    if (document.getElementById('page-account') && !document.getElementById('page-account').classList.contains('hidden')) updateAccountUI();
+    if (document.getElementById('page-notifications') && !document.getElementById('page-notifications').classList.contains('hidden')) fetchNotifications();
+  }
+}
+
 function changeLanguage(lang) {
-  currentLang = lang; localStorage.setItem('appLang', lang); applyLanguage();
+  currentLang = lang;
+  localStorage.setItem(LANG_KEY, lang);
+  applyLang();
 }
 
 function toggleLoader(show) { document.getElementById('pageLoader').classList.toggle('hidden', !show); }
@@ -785,18 +1402,18 @@ function showRegister() { document.getElementById('loginBox').classList.add('hid
 
 async function doRegister() {
   toggleLoader(true);
-  const data = { 
-    name: document.getElementById('rName').value, 
-    phone: document.getElementById('rPhone').value, 
-    password: document.getElementById('rPass').value, 
-    repassword: document.getElementById('rRepass').value, 
+  const data = {
+    name: document.getElementById('rName').value,
+    phone: document.getElementById('rPhone').value,
+    password: document.getElementById('rPass').value,
+    repassword: document.getElementById('rRepass').value,
     refCode: document.getElementById('rRefCode').value,
-    device: 'Mobile' 
+    device: 'Mobile'
   };
   const r = await api('register', data);
   toggleLoader(false);
   if(r.ok) {
-    showToast('Matagumpay ang pagpaparehistro! Mangyaring mag-login.');
+    showToast(t('registerBtn') + ' ✓');
     setTimeout(() => { document.getElementById('lPhone').value = data.phone; showLogin(); }, 1500);
   } else { showToast(r.msg, true); }
 }
@@ -813,14 +1430,15 @@ async function doLogin() {
     enterApp();
   } else { showToast(r.msg, true); }
 }
-  // ================== Navigation ==================
+
+// ================== Navigation ==================
 function enterApp() {
   document.getElementById('authWrap').classList.add('hidden');
   document.getElementById('appWrap').classList.remove('hidden');
-  applyLanguage();
+  applyLang();
   fetchLatestData();
-          updateTaskReminder();
-    loadRecentActivity();
+  updateTaskReminder();
+  loadRecentActivity();
   startAutoRefresh();
   gotoPage('home');
 }
@@ -843,11 +1461,11 @@ function gotoPage(pageName) {
   if (pageName === 'request-record') fetchPointRecords();
   if (pageName === 'withdraw-record') fetchWithdrawRecords();
   if (pageName === 'settings') {
-      document.getElementById('setNewName').value = CURRENT_USER.name;
+    document.getElementById('setNewName').value = CURRENT_USER.name;
   }
   if (pageName === 'support') loadUserChat();
 
-  setTimeout(() => { toggleLoader(false); }, 300); 
+  setTimeout(() => { toggleLoader(false); }, 300);
 }
 
 // ================== Data Sync ==================
@@ -865,7 +1483,7 @@ async function fetchLatestData() {
     CURRENT_USER.nextTaskReqPoints = r.nextTaskReqPoints;
     CURRENT_USER.totalCommission = r.totalCommission;
     CURRENT_USER.currentTaskCommission = r.currentTaskCommission || 0;
-    CURRENT_USER.creditScore = r.creditScore; 
+    CURRENT_USER.creditScore = r.creditScore;
     CURRENT_USER.refCode = r.refCode;
     if(r.name) CURRENT_USER.name = r.name;
 
@@ -873,9 +1491,11 @@ async function fetchLatestData() {
     updateUI();
     fetchCompletedTasks();
     fetchNotificationsCount();
+    updateTaskReminder();
   }
 }
-      // ================== Task Reminder Logic ==================
+
+// ================== Task Reminder Logic ==================
 function updateTaskReminder() {
   const banner = document.getElementById('taskReminderBanner');
   if (CURRENT_USER.tasksInProgress > 0) {
@@ -889,8 +1509,7 @@ function updateTaskReminder() {
 async function loadRecentActivity() {
   const listContainer = document.getElementById('recentActivityList');
   if (!listContainer) return;
-  
-  // User ရဲ့ Order နဲ့ Request Record တွေကို ဆွဲထုတ်မယ်
+
   const [completedRes, reqRes, wdRes] = await Promise.all([
     api('getUserCompletedTasks', { userId: CURRENT_USER.userId }),
     api('getMyPointRequests', { userId: CURRENT_USER.userId }),
@@ -899,21 +1518,19 @@ async function loadRecentActivity() {
 
   let activities = [];
 
-  // 1. Order Activities
   if (completedRes && completedRes.ok) {
     completedRes.list.forEach(task => {
       activities.push({
         icon: '✅',
-        text: `Order #${task.taskIndex} ပြီးမြောက်ခဲ့သည် (₱${task.commission})`,
+        text: `Order #${task.taskIndex} completed (₱${task.commission})`,
         date: new Date(task.date || Date.now())
       });
     });
   }
 
-  // 2. Request Activities
   if (reqRes && reqRes.ok) {
     reqRes.list.forEach(req => {
-      let statusText = req.status === 'APPROVED' ? 'အတည်ပြုပြီး' : req.status === 'PENDING' ? 'စောင့်ဆိုင်းနေဆဲ' : 'ပယ်ဖျက်ခံရ';
+      let statusText = req.status === 'APPROVED' ? 'Approved' : req.status === 'PENDING' ? 'Pending' : 'Cancelled';
       activities.push({
         icon: req.status === 'APPROVED' ? '💰' : '⏳',
         text: `Point Request (₱${req.amount}) - ${statusText}`,
@@ -922,10 +1539,9 @@ async function loadRecentActivity() {
     });
   }
 
-  // 3. Withdraw Activities
   if (wdRes && wdRes.ok) {
     wdRes.list.forEach(wd => {
-      let statusText = wd.status === 'APPROVED' ? 'အတည်ပြုပြီး' : wd.status === 'PENDING' ? 'စောင့်ဆိုင်းနေဆဲ' : 'ပယ်ဖျက်ခံရ';
+      let statusText = wd.status === 'APPROVED' ? 'Approved' : wd.status === 'PENDING' ? 'Pending' : 'Cancelled';
       activities.push({
         icon: '💸',
         text: `Withdraw Request (₱${wd.points}) - ${statusText}`,
@@ -934,15 +1550,12 @@ async function loadRecentActivity() {
     });
   }
 
-  // အချိန်အလိုက် စီမယ် (အသစ်ဆုံးက အပေါ်မှာ)
   activities.sort((a, b) => b.date - a.date);
-
-  // အနည်းဆုံး ၅ ခုပဲ ပြမယ်
   const recent = activities.slice(0, 5);
-  
+
   listContainer.innerHTML = '';
   if (recent.length === 0) {
-    listContainer.innerHTML = '<li class="activity-item"><div class="activity-text" style="color:#888;">လုပ်ဆောင်ချက် မှတ်တမ်း မရှိသေးပါ။</div></li>';
+    listContainer.innerHTML = '<li class="activity-item"><div class="activity-text" style="color:#888;">No activity records yet.</div></li>';
     return;
   }
 
@@ -977,7 +1590,7 @@ function updateUI() {
   document.getElementById('homeEarn').textContent = '₱ ' + (CURRENT_USER.totalCommission || 0);
   document.getElementById('gainCommDisplay').textContent = '₱ ' + (CURRENT_USER.totalCommission || 0);
   document.getElementById('gainTotalDisplay').textContent = '₱ ' + (CURRENT_USER.totalCommission || 0);
-  
+
   if (CURRENT_USER.frozenPoints > 0) {
     document.getElementById('frozenDisplay').classList.remove('hidden');
     document.getElementById('homeFrozen').textContent = CURRENT_USER.frozenPoints;
@@ -988,7 +1601,7 @@ function updateUI() {
   const stats = calculateVipStats(CURRENT_USER.vipLevel, CURRENT_USER.totalCommission);
   document.getElementById('vipLevelDisplay').textContent = CURRENT_USER.vipLevel;
   document.getElementById('vipBonusDisplay').textContent = '₱ ' + stats.bonusAmount.toFixed(2);
-  document.getElementById('vipCommissionInfo').textContent = `Komisyon ${stats.commPercent}% | ${stats.totalOrders} Order`;
+  document.getElementById('vipCommissionInfo').textContent = `Commission ${stats.commPercent}% | ${stats.totalOrders} Orders`;
   document.getElementById('vipPageBalance').textContent = CURRENT_USER.points;
   document.getElementById('vipPageBalance2').textContent = CURRENT_USER.points;
   document.getElementById('vipTasksCompleted').textContent = CURRENT_USER.tasksCompleted;
@@ -1012,21 +1625,21 @@ function updateAccountUI() {
 
   const hint = document.getElementById('accCreditHint');
   if (Number(CURRENT_USER.creditScore) < 90) {
-      hint.textContent = "Credit score is below 90. Withdrawal is blocked.";
-      hint.className = "acc-credit-hint bad";
+    hint.textContent = t('creditLow');
+    hint.className = "acc-credit-hint bad";
   } else {
-      hint.textContent = "Your credit score is healthy.";
-      hint.className = "acc-credit-hint ok";
+    hint.textContent = t('creditHealthy');
+    hint.className = "acc-credit-hint ok";
   }
 
   if (CURRENT_USER.refCode) {
     document.getElementById('accRefCode').textContent = CURRENT_USER.refCode;
   } else {
     api('getMyReferralCode', { userId: CURRENT_USER.userId }).then(res => {
-        if(res.ok) {
-            CURRENT_USER.refCode = res.refCode;
-            document.getElementById('accRefCode').textContent = res.refCode;
-        }
+      if(res.ok) {
+        CURRENT_USER.refCode = res.refCode;
+        document.getElementById('accRefCode').textContent = res.refCode;
+      }
     });
   }
 }
@@ -1045,10 +1658,10 @@ function copyRefCode() {
 async function loadUserChat() {
   const chatBox = document.getElementById('userChatBox');
   chatBox.innerHTML = '<p style="text-align:center; color:#888;">Loading messages...</p>';
-  
+
   const r = await api('getSupportMessages', { userId: CURRENT_USER.userId });
   chatBox.innerHTML = '';
-  
+
   if (r && r.ok && r.list.length > 0) {
     r.list.forEach(msg => {
       let msgClass = msg.sender === 'USER' ? 'user' : 'admin';
@@ -1060,9 +1673,9 @@ async function loadUserChat() {
         </div>
       `;
     });
-    chatBox.scrollTop = chatBox.scrollHeight; 
+    chatBox.scrollTop = chatBox.scrollHeight;
   } else {
-    chatBox.innerHTML = '<p style="text-align:center; color:#888;">Wala pang mensahe. Magtanong sa admin kung may problema.</p>';
+    chatBox.innerHTML = '<p style="text-align:center; color:#888;">No messages yet. Ask admin if you have any problems.</p>';
   }
 }
 
@@ -1070,7 +1683,7 @@ async function sendUserChat() {
   const input = document.getElementById('userChatInput');
   const msg = input.value.trim();
   if (!msg) return;
-  
+
   input.value = '';
   const r = await api('sendSupportMessage', { userId: CURRENT_USER.userId, message: msg });
   if (r.ok) {
@@ -1086,12 +1699,12 @@ async function renderOrders() {
   const btnConfirm = document.getElementById('btnConfirmOrder');
 
   if (CURRENT_USER.tasksInProgress > 0) {
-    const r = await api('getUserData', { userId: CURRENT_USER.userId }); 
+    const r = await api('getUserData', { userId: CURRENT_USER.userId });
     if (r && r.ok) {
-      const randomPrice = Math.floor(Math.random() * 900) + 100; 
+      const randomPrice = Math.floor(Math.random() * 900) + 100;
       CURRENT_TASK_DATA = {
-        price: randomPrice, 
-        comm: r.currentTaskCommission, 
+        price: randomPrice,
+        comm: r.currentTaskCommission,
         title: 'BIOEYE L.Fairy Destiny 16.2MM Power 0-8.50 Korean Color Contact Lens',
         id: '#ORD-UB2610281544523157',
         img: r.currentTaskImage
@@ -1111,8 +1724,8 @@ async function renderOrders() {
   } else {
     container.innerHTML = `
       <div style="text-align:center; padding: 40px 20px;">
-        <p style="color:#888; margin-bottom:15px;">Wala kang aktibong order.</p>
-        <button class="btn-primary" onclick="gotoPage('vip')">Pumunta sa VIP Page</button>
+        <p style="color:#9a93b8; margin-bottom:15px;">You have no active orders.</p>
+        <button class="btn-primary" onclick="gotoPage('vip')">Go to VIP Page</button>
       </div>
     `;
     btnConfirm.classList.add('hidden');
@@ -1125,7 +1738,7 @@ async function fetchCompletedTasks() {
     const container = document.getElementById('completedOrderContainer');
     container.innerHTML = '';
     if(r.list.length === 0) {
-      container.innerHTML = '<p style="text-align:center; color:#888; padding:20px;">Wala pang natapos na order.</p>';
+      container.innerHTML = '<p style="text-align:center; color:#888; padding:20px;">No completed orders yet.</p>';
       return;
     }
     r.list.forEach((t) => {
@@ -1137,7 +1750,7 @@ async function fetchCompletedTasks() {
           <div class="order-title">BIOEYE L.Fairy Destiny 16.2MM Power 0-8.50 Korean Color Contact Lens</div>
           <div class="order-id">#ORD-UB2610281544523157</div>
           <div class="order-price">₱ ${t.commission}</div>
-          <div class="order-status" style="color:var(--success);"><div class="dot" style="background:var(--success);"></div> Tapos na</div>
+          <div class="order-status" style="color:var(--success);"><div class="dot" style="background:var(--success);"></div> Done</div>
         </div>
       `;
       container.appendChild(div);
@@ -1185,15 +1798,16 @@ function goToPointRequest() {
   document.getElementById('reqAmount').value = MISSING_AMOUNT.toFixed(2);
   gotoPage('request');
 }
-  // ================== Submit Order (Custom Confirm အသုံးပြုထားသည်) ==================
+
+// ================== Submit Order ==================
 async function submitOrder() {
   closeOrderModal();
-  showCustomConfirm("Order Confirm", "သေချာပြီလား? ဒီ Order ကို အတည်ပြုမှာလား?", function() {
+  showCustomConfirm("Order Confirm", "Are you sure you want to confirm this order?", function() {
     toggleLoader(true);
     api('completeTask', { userId: CURRENT_USER.userId }).then(r => {
       toggleLoader(false);
       if (r.ok) {
-        showToast('Nakumpleto ang gawain! Kumita ng: ₱' + r.earned); 
+        showToast('Task completed! Earned: ₱' + r.earned);
         fetchLatestData();
         gotoPage('vip');
       } else { showToast(r.msg, true); }
@@ -1207,12 +1821,12 @@ async function startNextTask() {
   const r = await api('startTask', { userId: CURRENT_USER.userId });
   toggleLoader(false);
   if (r.ok) {
-    showToast('Matagumpay na nasimulan ang gawain!');
+    showToast('Task started successfully!');
     fetchLatestData();
     gotoPage('orders');
   } else {
     if (r.msg.includes("You already have a task in progress")) {
-      showToast("Mauna mong tapusin ang kasalukuyang order.", true);
+      showToast("Please finish your current order first.", true);
       gotoPage('orders');
     } else { showToast(r.msg, true); }
   }
@@ -1222,12 +1836,12 @@ async function startNextTask() {
 async function submitPointRequest() {
   const name = document.getElementById('reqName').value.trim();
   const amount = parseFloat(document.getElementById('reqAmount').value);
-  if (!name || isNaN(amount) || amount <= 0) { showToast('Mangyaring punan ang lahat ng field nang tama.', true); return; }
+  if (!name || isNaN(amount) || amount <= 0) { showToast('Please fill all fields correctly.', true); return; }
   toggleLoader(true);
   const r = await api('submitPointRequest', { userId: CURRENT_USER.userId, name: name, phone: CURRENT_USER.phone, amount: amount });
   toggleLoader(false);
   if (r.ok) {
-    showToast('Matagumpay na naisumite ang kahilingan!');
+    showToast('Request submitted successfully!');
     setTimeout(() => { gotoPage('vip'); }, 2000);
   } else { showToast(r.msg, true); }
 }
@@ -1239,8 +1853,8 @@ async function submitWithdrawal() {
   const amount = parseFloat(document.getElementById('wdAmount').value);
   const pass = document.getElementById('wdPass').value;
 
-  if (!name || !bank || !accNo || isNaN(amount) || amount <= 0 || !pass) { showToast('Mangyaring punan ang lahat ng field nang tama.', true); return; }
-  if (CURRENT_USER.tasksInProgress > 0) { showToast('Hindi ka makakapag-withdraw habang may gawaing isinasagawa.', true); return; }
+  if (!name || !bank || !accNo || isNaN(amount) || amount <= 0 || !pass) { showToast('Please fill all fields correctly.', true); return; }
+  if (CURRENT_USER.tasksInProgress > 0) { showToast('You cannot withdraw while a task is in progress.', true); return; }
 
   toggleLoader(true);
   const r = await api('submitWithdrawal', { userId: CURRENT_USER.userId, realName: name, bankName: bank, accountNo: accNo, points: amount, password: pass });
@@ -1262,11 +1876,11 @@ async function submitChangeName() {
   toggleLoader(true);
   const r = await api('changeUserName', { userId: CURRENT_USER.userId, newName: newName });
   toggleLoader(false);
-  if(r.ok) { 
-    showToast(r.msg); 
-    CURRENT_USER.name = newName; 
-    saveSession(CURRENT_USER); 
-    updateAccountUI(); 
+  if(r.ok) {
+    showToast(r.msg);
+    CURRENT_USER.name = newName;
+    saveSession(CURRENT_USER);
+    updateAccountUI();
   }
   else showToast(r.msg, true);
 }
@@ -1278,10 +1892,10 @@ async function submitChangePassword() {
   toggleLoader(true);
   const r = await api('changeUserPassword', { userId: CURRENT_USER.userId, oldPassword: oldPass, newPassword: newPass });
   toggleLoader(false);
-  if(r.ok) { 
-    showToast(r.msg); 
-    document.getElementById('setOldPass').value = ''; 
-    document.getElementById('setNewPass').value = ''; 
+  if(r.ok) {
+    showToast(r.msg);
+    document.getElementById('setOldPass').value = '';
+    document.getElementById('setNewPass').value = '';
   }
   else showToast(r.msg, true);
 }
@@ -1291,11 +1905,11 @@ async function fetchPointRecords() {
   const container = document.getElementById('pointRecordContainer');
   container.innerHTML = '<p style="text-align:center;">Loading...</p>';
   const r = await api('getMyPointRequests', { userId: CURRENT_USER.userId });
-  
+
   container.innerHTML = '';
   if (r && r.ok) {
     if (r.list.length === 0) {
-      container.innerHTML = '<div class="record-empty">Wala pang record ng point request.</div>';
+      container.innerHTML = '<div class="record-empty">No point request records yet.</div>';
       return;
     }
     r.list.forEach(req => {
@@ -1307,8 +1921,8 @@ async function fetchPointRecords() {
             <div class="record-code">${req.reqCode}</div>
             <div class="record-status ${statusClass}">${req.status}</div>
           </div>
-          <div class="record-detail">Halaga: <b>₱ ${req.amount}</b></div>
-          <div class="record-detail">Petsa: <b>${dateStr}</b></div>
+          <div class="record-detail">Amount: <b>₱ ${req.amount}</b></div>
+          <div class="record-detail">Date: <b>${dateStr}</b></div>
         </div>
       `;
     });
@@ -1321,26 +1935,26 @@ async function fetchWithdrawRecords() {
   const container = document.getElementById('withdrawRecordContainer');
   container.innerHTML = '<p style="text-align:center;">Loading...</p>';
   const r = await api('getMyWithdrawals', { userId: CURRENT_USER.userId });
-  
+
   container.innerHTML = '';
   if (r && r.ok) {
     if (r.list.length === 0) {
-      container.innerHTML = '<div class="record-empty">Wala pang record ng withdraw.</div>';
+      container.innerHTML = '<div class="record-empty">No withdrawal records yet.</div>';
       return;
     }
     r.list.forEach(w => {
       let statusClass = w.status.toLowerCase();
       let dateStr = w.createdAt ? w.createdAt.split(' ')[0] : '';
-      let reasonHtml = w.reason ? `<div class="record-detail" style="color:#ef4444;">Dahilan: <b>${w.reason}</b></div>` : '';
+      let reasonHtml = w.reason ? `<div class="record-detail" style="color:#ef4444;">Reason: <b>${w.reason}</b></div>` : '';
       container.innerHTML += `
         <div class="record-card">
           <div class="record-top">
             <div class="record-code">${w.reqCode}</div>
             <div class="record-status ${statusClass}">${w.status}</div>
           </div>
-          <div class="record-detail">Halaga: <b>₱ ${w.points}</b></div>
+          <div class="record-detail">Amount: <b>₱ ${w.points}</b></div>
           <div class="record-detail">Bank: <b>${w.bankName}</b> (${w.accountNo})</div>
-          <div class="record-detail">Petsa: <b>${dateStr}</b></div>
+          <div class="record-detail">Date: <b>${dateStr}</b></div>
           ${reasonHtml}
         </div>
       `;
@@ -1354,7 +1968,7 @@ async function fetchWithdrawRecords() {
 async function fetchNotificationsCount() {
   const r = await api('getNotifications', { userId: CURRENT_USER.userId });
   if (r && r.ok) {
-    UNREAD_NOTI_COUNT = r.list.length; 
+    UNREAD_NOTI_COUNT = r.list.length;
     const badges = document.querySelectorAll('.bell-badge');
     badges.forEach(badge => {
       if (UNREAD_NOTI_COUNT > 0) {
@@ -1376,7 +1990,7 @@ async function fetchNotifications() {
 
   if (r && r.ok) {
     if (r.list.length === 0) {
-      container.innerHTML = '<p style="text-align:center; color:#888; padding:20px;">Wala kang abiso sa ngayon.</p>';
+      container.innerHTML = '<p style="text-align:center; color:#888; padding:20px;">No notifications yet.</p>';
       return;
     }
     r.list.forEach(n => {
@@ -1408,21 +2022,38 @@ function logout() {
   showLogin();
 }
 
+// ================== Floating Dots Animation ==================
+function createFloatingDots() {
+  const bg = document.getElementById('bgAnim');
+  for (let i = 0; i < 20; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot';
+    d.style.left = Math.random() * 100 + '%';
+    d.style.bottom = '-10px';
+    const dur = 8 + Math.random() * 10;
+    d.style.animationDuration = dur + 's';
+    d.style.animationDelay = (-Math.random() * dur) + 's';
+    d.style.opacity = (0.2 + Math.random() * 0.6);
+    bg.appendChild(d);
+  }
+}
+
 window.addEventListener('DOMContentLoaded', () => {
-  // Splash Screen ပြ/ဖျောက် လုပ်ဆောင်ချက်
+  createFloatingDots();
+  applyLang();
   setTimeout(() => {
     const splash = document.getElementById('splashScreen');
     if(splash) {
       splash.style.opacity = '0';
       setTimeout(() => splash.remove(), 500);
     }
-  }, 2000); // ၂ စက္ကန့် ပြမည်
+  }, 2000);
 
   toggleLoader(true);
   setTimeout(() => {
     toggleLoader(false);
     const saved = loadSession();
-    if (saved) { CURRENT_USER = saved; enterApp(); } 
+    if (saved) { CURRENT_USER = saved; enterApp(); }
     else { document.getElementById('authWrap').classList.remove('hidden'); }
   }, 1000);
 });
