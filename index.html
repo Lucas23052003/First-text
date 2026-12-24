@@ -549,19 +549,65 @@
   .acc-info-value.lime { color: var(--violet-light); }
   .acc-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; padding: 20px; margin-bottom: 12px; backdrop-filter: blur(8px); animation: cardFade .5s ease both; }
   .acc-card-title { font-size: 12px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 10px; font-weight: bold; }
-  .acc-credit-score {
-    font-size: 36px; font-weight: 900;
+    .acc-credit-score {
+    font-size: 28px;
+    font-weight: 900;
     background: linear-gradient(90deg, #c4b5fd, #f0abfc, #67e8f9);
     -webkit-background-clip: text; background-clip: text; color: transparent;
+    line-height: 1.1;
+    display: inline-block;
   }
-  .acc-credit-hint { font-size: 12px; margin-top: 4px; }
+  .acc-credit-hint {
+    font-size: 12px;
+    margin-top: 6px;
+    line-height: 1.4;
+  }
   .acc-credit-hint.ok { color: var(--success); }
   .acc-credit-hint.bad { color: var(--danger); }
-  .acc-menu-item {
-    display: flex; align-items: center; justify-content: space-between; padding: 18px;
-    background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px;
-    margin-bottom: 10px; cursor: pointer; backdrop-filter: blur(8px);
-    transition: border-color .25s ease, box-shadow .25s ease;
+
+  /* ⭐ အသစ်ထည့် — Credit Score gauge + progress bar */
+  .acc-credit-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .acc-credit-gauge {
+    position: relative;
+    width: 72px; height: 72px;
+    flex-shrink: 0;
+  }
+  .acc-credit-gauge svg { transform: rotate(-90deg); display: block; }
+  .acc-credit-gauge .gauge-bg { stroke: rgba(139,92,246,0.18); }
+  .acc-credit-gauge .gauge-fg {
+    stroke: url(#creditGrad);
+    stroke-linecap: round;
+    transition: stroke-dashoffset .8s ease;
+  }
+  .acc-credit-gauge .gauge-value {
+    position: absolute; inset: 0;
+    display: flex; justify-content: center; align-items: center;
+    font-size: 16px; font-weight: 900; color: #fff;
+  }
+  .acc-credit-bar {
+    height: 8px;
+    border-radius: 6px;
+    background: rgba(139,92,246,0.18);
+    overflow: hidden;
+    margin-top: 10px;
+  }
+  .acc-credit-bar-fill {
+    height: 100%;
+    border-radius: 6px;
+    background: linear-gradient(90deg, #7c3aed, #a855f7, #ec4899, #06b6d4);
+    background-size: 200% 200%;
+    animation: btnGrad 6s ease infinite;
+    transition: width .8s ease;
+  }
+  .acc-credit-scale {
+    display: flex; justify-content: space-between;
+    font-size: 9px; color: var(--text-muted);
+    margin-top: 4px;
   }
   .acc-menu-item:hover { border-color: rgba(139,92,246,0.55); box-shadow: 0 0 18px rgba(139,92,246,0.28); }
   .acc-menu-left { display: flex; align-items: center; gap: 14px; }
@@ -659,6 +705,249 @@
     .bottom-nav { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
     html, body { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
   }
+  /* ===== HOME CAROUSEL ===== */
+  .home-carousel {
+    margin: 16px;
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(139,92,246,0.35);
+    box-shadow: 0 10px 35px rgba(88,28,135,0.45);
+    background: rgba(20,14,40,0.72);
+    animation: cardFade .5s ease both;
+  }
+  .carousel-track {
+    display: flex;
+    transition: transform .55s cubic-bezier(.22,.61,.36,1);
+    will-change: transform;
+  }
+  .carousel-slide {
+    min-width: 100%;
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(135deg, #2a1a5e, #1a0b3a);
+    overflow: hidden;
+  }
+  .carousel-slide img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 6s ease;
+  }
+  .carousel-slide.active img { transform: scale(1.06); }
+  .carousel-slide::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,6,22,0.9) 0%, rgba(10,6,22,0.25) 45%, transparent 70%);
+    pointer-events: none;
+  }
+  .carousel-caption {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 16px 18px;
+    z-index: 2;
+  }
+  .carousel-caption h3 {
+    margin: 0 0 4px;
+    font-size: 17px; font-weight: 900;
+    background: linear-gradient(90deg, #c4b5fd, #f0abfc, #67e8f9);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .carousel-caption p {
+    margin: 0;
+    font-size: 12px; color: #d8cfff; opacity: .9;
+  }
+  .carousel-btn {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 34px; height: 34px; border-radius: 50%;
+    background: rgba(14,9,30,0.65); backdrop-filter: blur(6px);
+    border: 1px solid rgba(139,92,246,0.5); color: #fff;
+    font-size: 16px; cursor: pointer; z-index: 3;
+    display: flex; justify-content: center; align-items: center;
+    transition: background .2s ease, transform .15s ease;
+  }
+  .carousel-btn:hover { background: rgba(139,92,246,0.6); }
+  .carousel-btn:active { transform: translateY(-50%) scale(.9); }
+  .carousel-btn.prev { left: 10px; }
+  .carousel-btn.next { right: 10px; }
+  .carousel-dots {
+    position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 6px; z-index: 3;
+  }
+  .carousel-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: rgba(255,255,255,0.35); cursor: pointer;
+    transition: all .3s ease;
+  }
+  .carousel-dot.active {
+    width: 20px; border-radius: 4px;
+    background: linear-gradient(90deg, #c4b5fd, #f0abfc, #67e8f9);
+    box-shadow: 0 0 10px rgba(139,92,246,0.7);
+  }
+  @media (max-width: 360px) {
+    .carousel-caption h3 { font-size: 15px; }
+    .carousel-caption p { font-size: 11px; }
+    .carousel-btn { width: 28px; height: 28px; font-size: 13px; }
+  }
+
+  /* ===== SKELETON LOADING ===== */
+  .skeleton {
+    position: relative; overflow: hidden;
+    background: rgba(139,92,246,0.12);
+    border-radius: 10px;
+  }
+  .skeleton::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(196,181,253,0.18), transparent);
+    transform: translateX(-100%);
+    animation: shimmer 1.4s infinite;
+  }
+  @keyframes shimmer { 100% { transform: translateX(100%); } }
+  .sk-line { height: 12px; margin-bottom: 8px; }
+  .sk-line.w60 { width: 60%; }
+  .sk-line.w40 { width: 40%; }
+  .sk-line.w80 { width: 80%; }
+  .sk-card {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 20px; padding: 15px; margin: 0 16px 12px; display: flex; gap: 15px;
+  }
+  .sk-img { width: 80px; height: 80px; border-radius: 12px; flex-shrink: 0; }
+  .sk-body { flex: 1; }
+  .sk-activity { padding: 12px 0; border-bottom: 1px dashed rgba(139,92,246,0.25); }
+  .sk-activity:last-child { border-bottom: none; }
+
+  /* ===== BUTTON LOADING STATE ===== */
+  .btn-loading { position: relative; color: transparent !important; pointer-events: none; }
+  .btn-loading::after {
+    content: ''; position: absolute; top: 50%; left: 50%;
+    width: 18px; height: 18px; margin: -9px 0 0 -9px;
+    border: 2px solid rgba(255,255,255,0.35);
+    border-top-color: #fff; border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+
+  /* ===== RIPPLE EFFECT ===== */
+  .ripple-host { position: relative; overflow: hidden; }
+  .ripple {
+    position: absolute; border-radius: 50%;
+    background: rgba(255,255,255,0.35);
+    transform: scale(0); animation: rippleAnim 0.6s ease-out;
+    pointer-events: none;
+  }
+  @keyframes rippleAnim {
+    to { transform: scale(2.5); opacity: 0; }
+  }
+
+  /* ===== LOADING PROGRESS BAR ===== */
+  #topProgress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+    background: linear-gradient(90deg, #7c3aed, #a855f7, #ec4899, #06b6d4);
+    background-size: 200% 200%;
+    animation: btnGrad 4s ease infinite;
+    z-index: 10000; opacity: 0; transition: opacity .2s ease, width .3s ease;
+    box-shadow: 0 0 10px rgba(139,92,246,0.7);
+  }
+  #topProgress.active { opacity: 1; }
+
+  /* ===== GREETING HEADER ===== */
+  .greeting-header {
+    margin: 16px 16px 0;
+    padding: 16px 18px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(40,24,80,0.85), rgba(16,10,36,0.9));
+    border: 1px solid rgba(139,92,246,0.35);
+    box-shadow: 0 8px 30px rgba(88,28,135,0.35);
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    animation: cardFade .5s ease both;
+  }
+  .greeting-left { flex: 1; min-width: 0; }
+  .greeting-hello {
+    font-size: 13px; color: var(--text-muted); margin-bottom: 4px;
+  }
+  .greeting-name {
+    font-size: 20px; font-weight: 900; line-height: 1.2;
+    background: linear-gradient(90deg, #c4b5fd, #f0abfc, #67e8f9);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .greeting-time {
+    font-size: 12px; color: var(--violet-light); margin-top: 6px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .greeting-avatar {
+    width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, #7c3aed, #a855f7, #ec4899);
+    display: flex; justify-content: center; align-items: center;
+    font-size: 22px; font-weight: 900; color: #fff;
+    box-shadow: 0 6px 20px rgba(139,92,246,0.5);
+    animation: pulseAvatar 3s ease-in-out infinite;
+  }
+  @keyframes pulseAvatar {
+    0%,100% { box-shadow: 0 6px 20px rgba(139,92,246,0.5); }
+    50%     { box-shadow: 0 6px 28px rgba(236,72,153,0.7); }
+  }
+
+  /* ===== PROGRESS CARD ===== */
+  .progress-card {
+    margin: 16px;
+    padding: 18px 20px;
+    border-radius: 20px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 30px rgba(88,28,135,0.35);
+    animation: cardFade .5s ease both;
+    position: relative; overflow: hidden;
+  }
+  .progress-card::before {
+    content: ''; position: absolute; inset: -2px; border-radius: 20px; padding: 1px;
+    background: linear-gradient(120deg, #8b5cf6, #ec4899, #06b6d4, #8b5cf6);
+    background-size: 300% 300%; animation: borderShift 8s linear infinite;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events: none; opacity: .55;
+  }
+  .progress-top {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;
+  }
+  .progress-title {
+    font-size: 13px; font-weight: bold; color: var(--violet-light);
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .progress-level-badge {
+    font-size: 11px; font-weight: 900; padding: 4px 10px; border-radius: 20px;
+    background: linear-gradient(135deg, #7c3aed, #a855f7, #ec4899);
+    color: #fff;
+  }
+  .progress-rail {
+    height: 12px; border-radius: 8px; overflow: hidden;
+    background: rgba(139,92,246,0.18); position: relative;
+  }
+  .progress-fill {
+    height: 100%; width: 0%; border-radius: 8px;
+    background: linear-gradient(90deg, #7c3aed, #a855f7, #ec4899, #06b6d4);
+    background-size: 200% 200%;
+    animation: btnGrad 6s ease infinite;
+    transition: width 1s cubic-bezier(.22,.61,.36,1);
+    box-shadow: 0 0 12px rgba(139,92,246,0.6);
+  }
+  .progress-info {
+    display: flex; justify-content: space-between; align-items: center; margin-top: 10px;
+    font-size: 12px; color: var(--text-muted);
+  }
+  .progress-info strong { color: #fff; font-weight: 900; }
+  .progress-percent {
+    font-size: 18px; font-weight: 900;
+    background: linear-gradient(90deg, #c4b5fd, #f0abfc, #67e8f9);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .progress-hint {
+    margin-top: 10px; font-size: 11px; color: #b8b0d4;
+    padding: 8px 12px; border-radius: 10px;
+    background: rgba(139,92,246,0.12);
+    border: 1px solid rgba(139,92,246,0.25);
+    line-height: 1.5;
+  }
+
 </style>
 </head>
 <body>
@@ -670,6 +959,9 @@
   <div class="orb"></div>
   <div class="rainbow-wave"></div>
 </div>
+
+<!-- Loading Progress Bar -->
+<div id="topProgress"></div>
 
 <!-- Splash Screen -->
 <div id="splashScreen">
@@ -703,12 +995,23 @@
 </div>
 
 <div id="appWrap" class="app hidden">
-  <!-- PAGE 1: HOME -->
+    <!-- PAGE 1: HOME -->
   <div id="page-home" class="page">
     <div class="top-header">
       <div class="logo">CommaGo</div>
       <div class="bell-icon" onclick="gotoPage('notifications')">🔔<span id="notiBadge" class="bell-badge hidden">0</span></div>
     </div>
+
+    <!-- ⭐ GREETING HEADER -->
+    <div class="greeting-header">
+      <div class="greeting-left">
+        <div class="greeting-hello" data-i18n="greetingHello">Welcome back,</div>
+        <div class="greeting-name" id="greetingName">User</div>
+        <div class="greeting-time"><span id="greetingClock">--:--</span></div>
+      </div>
+      <div class="greeting-avatar" id="greetingAvatar">U</div>
+    </div>
+
     <div class="home-balance-card">
       <div class="hbc-top">
         <div class="hbc-label">💳 <span data-i18n="myBalance">MY BALANCE</span></div>
@@ -740,6 +1043,30 @@
       </div>
     </div>
 
+    <!-- ⭐ PROGRESS CARD -->
+    <div class="progress-card">
+      <div class="progress-top">
+        <div class="progress-title" data-i18n="progressTitle">Level Progress</div>
+        <div class="progress-level-badge" id="progressLevelBadge">VIP</div>
+      </div>
+      <div class="progress-rail">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-info">
+        <span><strong id="progressDone">0</strong> / <span id="progressTotal">0</span> <span data-i18n="progressTasks">tasks</span></span>
+        <span class="progress-percent" id="progressPercent">0%</span>
+      </div>
+      <div class="progress-hint" id="progressHint">Complete more tasks to reach the next VIP level.</div>
+    </div>
+
+    <!-- ⭐ HOME CAROUSEL -->
+    <div class="home-carousel" id="homeCarousel">
+      <div class="carousel-track" id="carouselTrack"></div>
+      <button class="carousel-btn prev" onclick="carouselPrev()" aria-label="Previous">‹</button>
+      <button class="carousel-btn next" onclick="carouselNext()" aria-label="Next">›</button>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+
     <div class="section-header">
       <div class="section-title" data-i18n="quickActions">Quick Actions</div>
       <div class="section-link" data-i18n="quickActionsUpper">QUICK ACTIONS</div>
@@ -759,6 +1086,7 @@
       <div class="gain-card"><label data-i18n="commissionToday">Commission Today</label><div id="gainCommDisplay">₱ 0</div></div>
       <div class="gain-card"><label data-i18n="earnings">Earnings</label><div id="gainTotalDisplay">₱ 0</div></div>
     </div>
+
     <!-- Recent Activity -->
     <div class="recent-activity-card">
       <div class="activity-title" data-i18n="recentActivity">📋 Recent Activity</div>
@@ -767,6 +1095,7 @@
       </ul>
     </div>
   </div>
+  <!-- ⭐ page-home ဒီမှာ ပိတ်တယ် -->
 
   <!-- PAGE 2: ORDERS -->
   <div id="page-orders" class="page hidden">
@@ -896,10 +1225,35 @@
         <div class="acc-info-row"><span class="acc-info-label" data-i18n="vipLevel">VIP Level</span><span class="acc-info-value lime" id="accUserVip">VIP</span></div>
         <div class="acc-info-row"><span class="acc-info-label" data-i18n="totalMainPoints">Total Main Points</span><span class="acc-info-value lime">₱ <span id="accUserPoints">0</span></span></div>
       </div>
-      <div class="acc-card">
+            <div class="acc-card">
         <div class="acc-card-title" data-i18n="creditScore">Credit Score</div>
-        <div class="acc-credit-score" id="accCreditScore">100</div>
-        <div class="acc-credit-hint" id="accCreditHint">Your credit score is healthy.</div>
+        <div class="acc-credit-top">
+          <div>
+            <div class="acc-credit-score" id="accCreditScore">100</div>
+            <div class="acc-credit-hint" id="accCreditHint">Your credit score is healthy.</div>
+          </div>
+          <div class="acc-credit-gauge">
+            <svg width="72" height="72" viewBox="0 0 72 72">
+              <defs>
+                <linearGradient id="creditGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#8b5cf6"/>
+                  <stop offset="50%" stop-color="#ec4899"/>
+                  <stop offset="100%" stop-color="#06b6d4"/>
+                </linearGradient>
+              </defs>
+              <circle class="gauge-bg" cx="36" cy="36" r="30" fill="none" stroke-width="6"/>
+              <circle class="gauge-fg" id="creditGaugeFg" cx="36" cy="36" r="30" fill="none" stroke-width="6"
+                      stroke-dasharray="188.5" stroke-dashoffset="0"/>
+            </svg>
+            <div class="gauge-value" id="creditGaugeValue">100</div>
+          </div>
+        </div>
+        <div class="acc-credit-bar">
+          <div class="acc-credit-bar-fill" id="creditBarFill" style="width:100%"></div>
+        </div>
+        <div class="acc-credit-scale">
+          <span>0</span><span>50</span><span>100</span>
+        </div>
       </div>
       <div class="acc-card" style="background: rgba(139,92,246,0.12); border-color: var(--lime);">
         <div class="acc-card-title" style="color: var(--violet-light);" data-i18n="referralCode">Referral Code</div>
@@ -1196,7 +1550,10 @@ const I18N = {
     commissionAmount: 'Commission Amount',
     totalSum: 'Total Sum',
     okRequestPoints: 'OK, Request Points',
-    ok: 'OK'
+    ok: 'OK',
+    greetingHello: 'Welcome back,',
+    progressTitle: 'Level Progress',
+    progressTasks: 'tasks',
   },
   my: {
     splashText: 'ဝင်ငွေရှာဖွေရေး အနာဂတ်မှ ကြိုဆိုပါတယ်',
@@ -1322,7 +1679,10 @@ const I18N = {
     commissionAmount: 'ကော်မရှင်ပမာဏ',
     totalSum: 'စုစုပေါင်းပမာဏ',
     okRequestPoints: 'အိုကေ၊ အမှတ်တောင်းခံရန်',
-    ok: 'အိုကေ'
+    ok: 'အိုကေ',
+    greetingHello: 'ပြန်လည်ကြိုဆိုပါတယ်၊',
+    progressTitle: 'အဆင့် တိုးတက်မှု',
+    progressTasks: 'လုပ်ငန်း',
   }
 };
 
@@ -1630,6 +1990,13 @@ function updateAccountUI() {
   } else {
     hint.textContent = t('creditHealthy');
     hint.className = "acc-credit-hint ok";
+  const score = Math.max(0, Math.min(100, Number(CURRENT_USER.creditScore) || 0));
+  const gauge = document.getElementById('creditGaugeFg');
+  const gaugeVal = document.getElementById('creditGaugeValue');
+  const bar = document.getElementById('creditBarFill');
+  if (gauge) gauge.style.strokeDashoffset = (188.5 * (1 - score / 100)).toFixed(1);
+  if (gaugeVal) gaugeVal.textContent = score;
+  if (bar) bar.style.width = score + '%';
   }
 
   if (CURRENT_USER.refCode) {
@@ -2022,6 +2389,107 @@ function logout() {
   showLogin();
 }
 
+// ================== Home Carousel ==================
+const SLIDES = [
+  { img: 'https://picsum.photos/seed/comma1/800/450', title: 'Welcome to CommaGo', subtitle: 'Start earning today with simple tasks' },
+  { img: 'https://picsum.photos/seed/comma2/800/450', title: 'Daily Rewards', subtitle: 'Complete tasks and earn commissions' },
+  { img: 'https://picsum.photos/seed/comma3/800/450', title: 'VIP Benefits', subtitle: 'Unlock higher commission rates' },
+  { img: 'https://picsum.photos/seed/comma4/800/450', title: 'Fast Withdrawals', subtitle: 'Withdraw your earnings easily' },
+  { img: 'https://picsum.photos/seed/comma5/800/450', title: '24/7 Support', subtitle: 'We are here to help you anytime' }
+];
+
+let carouselIndex = 0;
+let carouselTimer = null;
+const CAROUSEL_INTERVAL = 4000;
+
+function buildCarousel() {
+  const track = document.getElementById('carouselTrack');
+  const dots = document.getElementById('carouselDots');
+  if (!track || !dots) return;
+
+  track.innerHTML = '';
+  dots.innerHTML = '';
+
+  SLIDES.forEach((s, i) => {
+    const slide = document.createElement('div');
+    slide.className = 'carousel-slide' + (i === 0 ? ' active' : '');
+    slide.innerHTML = `
+      <img src="${s.img}" alt="${s.title}" loading="lazy"
+           onerror="this.style.display='none'">
+      <div class="carousel-caption">
+        <h3>${s.title}</h3>
+        <p>${s.subtitle}</p>
+      </div>
+    `;
+    track.appendChild(slide);
+
+    const dot = document.createElement('div');
+    dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => carouselGoTo(i);
+    dots.appendChild(dot);
+  });
+
+  // Touch swipe support
+  let startX = 0, isDragging = false;
+  track.addEventListener('touchstart', e => {
+    startX = e.touches[0].clientX;
+    isDragging = true;
+    pauseCarousel();
+  }, { passive: true });
+  track.addEventListener('touchend', e => {
+    if (!isDragging) return;
+    isDragging = false;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) {
+      dx < 0 ? carouselNext() : carouselPrev();
+    }
+    resumeCarousel();
+  }, { passive: true });
+
+  // Pause on hover (desktop)
+  const carousel = document.getElementById('homeCarousel');
+  carousel.addEventListener('mouseenter', pauseCarousel);
+  carousel.addEventListener('mouseleave', resumeCarousel);
+
+  startCarousel();
+}
+
+function updateCarousel() {
+  const track = document.getElementById('carouselTrack');
+  if (!track) return;
+  track.style.transform = `translateX(-${carouselIndex * 100}%)`;
+  document.querySelectorAll('.carousel-slide').forEach((el, i) =>
+    el.classList.toggle('active', i === carouselIndex));
+  document.querySelectorAll('.carousel-dot').forEach((el, i) =>
+    el.classList.toggle('active', i === carouselIndex));
+}
+
+function carouselGoTo(i) {
+  carouselIndex = (i + SLIDES.length) % SLIDES.length;
+  updateCarousel();
+  restartCarousel();
+}
+function carouselNext() { carouselGoTo(carouselIndex + 1); }
+function carouselPrev() { carouselGoTo(carouselIndex - 1); }
+
+function startCarousel() {
+  pauseCarousel();
+  carouselTimer = setInterval(() => {
+    carouselIndex = (carouselIndex + 1) % SLIDES.length;
+    updateCarousel();
+  }, CAROUSEL_INTERVAL);
+}
+function pauseCarousel() {
+  if (carouselTimer) { clearInterval(carouselTimer); carouselTimer = null; }
+}
+function resumeCarousel() {
+  if (!carouselTimer) startCarousel();
+}
+function restartCarousel() {
+  pauseCarousel();
+  startCarousel();
+}
+
 // ================== Floating Dots Animation ==================
 function createFloatingDots() {
   const bg = document.getElementById('bgAnim');
@@ -2038,9 +2506,255 @@ function createFloatingDots() {
   }
 }
 
+// ================== Loading Progress Bar ==================
+let progressTimer = null;
+function startProgress() {
+  const bar = document.getElementById('topProgress');
+  if (!bar) return;
+  bar.classList.add('active');
+  let w = 0;
+  bar.style.width = '0%';
+  clearInterval(progressTimer);
+  progressTimer = setInterval(() => {
+    w = Math.min(w + Math.random() * 12, 90);
+    bar.style.width = w + '%';
+  }, 150);
+}
+function finishProgress() {
+  const bar = document.getElementById('topProgress');
+  if (!bar) return;
+  clearInterval(progressTimer);
+  bar.style.width = '100%';
+  setTimeout(() => {
+    bar.classList.remove('active');
+    setTimeout(() => { bar.style.width = '0%'; }, 250);
+  }, 200);
+}
+
+// Wrap toggleLoader so every loader call drives the progress bar
+const _origToggleLoader = toggleLoader;
+toggleLoader = function(show) {
+  if (show) startProgress(); else finishProgress();
+  return _origToggleLoader(show);
+};
+
+// ================== Number Count-Up Animation ==================
+function animateNumber(el, target, duration = 700, prefix = '', suffix = '') {
+  if (!el) return;
+  const start = 0;
+  const end = Number(target) || 0;
+  const startTime = performance.now();
+  function step(now) {
+    const p = Math.min((now - startTime) / duration, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    const val = start + (end - start) * eased;
+    el.textContent = prefix + (Number.isInteger(end) ? Math.round(val) : val.toFixed(2)) + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+// Patch updateUI so numbers animate instead of snapping
+const _origUpdateUI = updateUI;
+updateUI = function() {
+  _origUpdateUI();
+  // animate the key numbers after the base UI is set
+  animateNumber(document.getElementById('homeBalance'), CURRENT_USER.points);
+  animateNumber(document.getElementById('homeComm'), CURRENT_USER.totalCommission || 0, 700, '₱ ');
+  animateNumber(document.getElementById('homeGain'), CURRENT_USER.totalCommission || 0, 700, '₱ ');
+  animateNumber(document.getElementById('homeEarn'), CURRENT_USER.totalCommission || 0, 700, '₱ ');
+  animateNumber(document.getElementById('gainCommDisplay'), CURRENT_USER.totalCommission || 0, 700, '₱ ');
+  animateNumber(document.getElementById('gainTotalDisplay'), CURRENT_USER.totalCommission || 0, 700, '₱ ');
+  animateNumber(document.getElementById('vipPageBalance'), CURRENT_USER.points, 700, '₱ ');
+  animateNumber(document.getElementById('vipPageBalance2'), CURRENT_USER.points, 700, '₱ ');
+  animateNumber(document.getElementById('vipTasksCompleted'), CURRENT_USER.tasksCompleted, 500);
+  animateNumber(document.getElementById('vipTasksTotal'), CURRENT_USER.tasksTotal, 500);
+  animateNumber(document.getElementById('vipTasksRemaining'), CURRENT_USER.tasksRemaining, 500);
+};
+
+// ================== Ripple Effect ==================
+function attachRipple() {
+  document.addEventListener('pointerdown', (e) => {
+    const host = e.target.closest('.hbc-btn, .btn-primary, .btn-order-action, .btn-confirm, .btn-cancel, .btn-cf-ok, .btn-cf-cancel, .vmc-start-btn, .settings-btn, .btn-submit, .chat-send-btn, .warning-btn, .lang-btn, .qa-card, .acc-menu-item, .nav-item');
+    if (!host) return;
+    host.classList.add('ripple-host');
+    const rect = host.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height) * 1.6;
+    const ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    ripple.style.width = ripple.style.height = size + 'px';
+    ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+    ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+    host.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 650);
+  });
+}
+
+// ================== Button Loading State ==================
+function withButtonLoading(btn, promiseFn) {
+  if (!btn || btn.classList.contains('btn-loading')) return promiseFn();
+  btn.classList.add('btn-loading');
+  return Promise.resolve(promiseFn()).finally(() => {
+    btn.classList.remove('btn-loading');
+  });
+}
+// Patch the async handlers that are bound inline in HTML
+const _origStartNextTask = startNextTask;
+startNextTask = function() { return withButtonLoading(event && event.currentTarget, _origStartNextTask); };
+const _origSubmitOrder = submitOrder;
+submitOrder = function() { return withButtonLoading(event && event.currentTarget, _origSubmitOrder); };
+const _origSubmitWithdrawal = submitWithdrawal;
+submitWithdrawal = function() { return withButtonLoading(event && event.currentTarget, _origSubmitWithdrawal); };
+const _origSubmitPointRequest = submitPointRequest;
+submitPointRequest = function() { return withButtonLoading(event && event.currentTarget, _origSubmitPointRequest); };
+const _origDoLogin = doLogin;
+doLogin = function() { return withButtonLoading(event && event.currentTarget, _origDoLogin); };
+const _origDoRegister = doRegister;
+doRegister = function() { return withButtonLoading(event && event.currentTarget, _origDoRegister); };
+
+// ================== Skeleton Loading ==================
+function showSkeletonOrders() {
+  const c = document.getElementById('activeOrderContainer');
+  if (c && !c.innerHTML.trim()) {
+    c.innerHTML = `
+      <div class="sk-card">
+        <div class="skeleton sk-img"></div>
+        <div class="sk-body">
+          <div class="skeleton sk-line w80"></div>
+          <div class="skeleton sk-line w40"></div>
+          <div class="skeleton sk-line w60"></div>
+        </div>
+      </div>`;
+  }
+  const cc = document.getElementById('completedOrderContainer');
+  if (cc && !cc.innerHTML.trim()) {
+    cc.innerHTML = `
+      <div class="sk-card">
+        <div class="skeleton sk-img"></div>
+        <div class="sk-body">
+          <div class="skeleton sk-line w80"></div>
+          <div class="skeleton sk-line w40"></div>
+          <div class="skeleton sk-line w60"></div>
+        </div>
+      </div>`;
+  }
+}
+function showSkeletonRecords(containerId) {
+  const c = document.getElementById(containerId);
+  if (!c) return;
+  c.innerHTML = `
+    <div class="skeleton sk-line w60" style="height:16px;margin-bottom:14px;"></div>
+    <div class="skeleton sk-line w80"></div>
+    <div class="skeleton sk-line w40"></div>
+  `;
+}
+function showSkeletonActivity() {
+  const c = document.getElementById('recentActivityList');
+  if (!c) return;
+  c.innerHTML = `
+    <li class="sk-activity"><div class="skeleton sk-line w80"></div><div class="skeleton sk-line w40" style="margin-top:6px;"></div></li>
+    <li class="sk-activity"><div class="skeleton sk-line w60"></div><div class="skeleton sk-line w40" style="margin-top:6px;"></div></li>
+    <li class="sk-activity"><div class="skeleton sk-line w80"></div><div class="skeleton sk-line w40" style="margin-top:6px;"></div></li>
+  `;
+}
+// Patch fetchers so skeletons show while data loads
+const _origFetchCompletedTasks = fetchCompletedTasks;
+fetchCompletedTasks = function() { showSkeletonOrders(); return _origFetchCompletedTasks().finally(() => showSkeletonOrders()); };
+const _origFetchPointRecords = fetchPointRecords;
+fetchPointRecords = function() { showSkeletonRecords('pointRecordContainer'); return _origFetchPointRecords(); };
+const _origFetchWithdrawRecords = fetchWithdrawRecords;
+fetchWithdrawRecords = function() { showSkeletonRecords('withdrawRecordContainer'); return _origFetchWithdrawRecords(); };
+const _origLoadRecentActivity = loadRecentActivity;
+loadRecentActivity = function() { showSkeletonActivity(); return _origLoadRecentActivity(); };
+
+
+// ================== Greeting Header ==================
+function updateGreeting() {
+  if (!CURRENT_USER) return;
+  const nameEl = document.getElementById('greetingName');
+  const avatarEl = document.getElementById('greetingAvatar');
+  if (nameEl) nameEl.textContent = CURRENT_USER.name || 'User';
+  if (avatarEl) avatarEl.textContent = (CURRENT_USER.name || 'U').charAt(0).toUpperCase();
+  updateGreetingClock();
+}
+function updateGreetingClock() {
+  const clockEl = document.getElementById('greetingClock');
+  if (!clockEl) return;
+  const now = new Date();
+  const dateStr = now.toLocaleDateString(currentLang === 'my' ? 'my-MM' : 'en-US', {
+    weekday: 'short', year: 'numeric', month: 'short', day: 'numeric'
+  });
+  const timeStr = now.toLocaleTimeString(currentLang === 'my' ? 'my-MM' : 'en-US', {
+    hour: '2-digit', minute: '2-digit'
+  });
+  clockEl.textContent = '🕒 ' + dateStr + ' • ' + timeStr;
+}
+setInterval(() => { if (CURRENT_USER) updateGreetingClock(); }, 30000);
+
+// ================== Progress Card ==================
+function updateProgressCard() {
+  if (!CURRENT_USER) return;
+  const badge = document.getElementById('progressLevelBadge');
+  const fill = document.getElementById('progressFill');
+  const doneEl = document.getElementById('progressDone');
+  const totalEl = document.getElementById('progressTotal');
+  const percentEl = document.getElementById('progressPercent');
+  const hintEl = document.getElementById('progressHint');
+  if (!fill) return;
+
+  const stats = calculateVipStats(CURRENT_USER.vipLevel, CURRENT_USER.totalCommission || 0);
+  const total = Number(stats.totalOrders) || 0;
+  const done = Math.min(Number(CURRENT_USER.tasksCompleted) || 0, total);
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+  if (badge) badge.textContent = CURRENT_USER.vipLevel || 'VIP';
+  if (doneEl) doneEl.textContent = done;
+  if (totalEl) totalEl.textContent = total;
+  if (percentEl) percentEl.textContent = pct + '%';
+  if (fill) fill.style.width = pct + '%';
+
+  if (hintEl) {
+    if (pct >= 100) {
+      hintEl.textContent = currentLang === 'my'
+        ? '🎉 ဂုဏ်ယူပါတယ်! လက်ရှိ level ရဲ့ လုပ်ငန်းအားလုံး ပြီးစီးပါပြီ။'
+        : '🎉 Congratulations! You have completed all tasks for this level.';
+    } else {
+      const remaining = total - done;
+      hintEl.textContent = currentLang === 'my'
+        ? `နောက် level တက်ဖို့ လုပ်ငန်း ${remaining} ခု ကျန်ပါသေးတယ်။`
+        : `${remaining} more task${remaining > 1 ? 's' : ''} to reach the next level.`;
+    }
+  }
+}
+
+// Patch updateUI so greeting + progress refresh with every data sync
+const _origUpdateUI_greeting = updateUI;
+updateUI = function() {
+  _origUpdateUI_greeting();
+  updateGreeting();
+  updateProgressCard();
+};
+
+// Refresh progress text when language changes
+const _origApplyLang_greeting = applyLang;
+applyLang = function() {
+  _origApplyLang_greeting();
+  if (CURRENT_USER) { updateGreeting(); updateProgressCard(); }
+};
+
+// Attach ripple + initialize on DOM ready
+window.addEventListener('DOMContentLoaded', () => {
+  attachRipple();
+  showSkeletonOrders();
+});
+
 window.addEventListener('DOMContentLoaded', () => {
   createFloatingDots();
   applyLang();
+  buildCarousel();
+  attachRipple(); 
+  showSkeletonOrders();
+updateGreeting();
+updateProgressCard(); 
   setTimeout(() => {
     const splash = document.getElementById('splashScreen');
     if(splash) {
