@@ -495,39 +495,153 @@
   .nav-icon { font-size: 20px; }
   .nav-text { font-size: 10px; font-weight: bold; }
 
-  /* ===== CUSTOM WARNING MODAL ===== */
+  /* ===== CUSTOM WARNING MODAL (illustration redesign) ===== */
+
+  /* ⭐ ပြန်ထည့်ရန် — modal overlay */
   .custom-alert {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(6,3,16,0.85); backdrop-filter: blur(5px);
-    z-index: 2000; display: flex; justify-content: center; align-items: center; padding: 20px;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(6,3,16,0.85);
+    backdrop-filter: blur(5px);
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
   }
+
+@keyframes slideUp {
+    0%   { transform: translateY(50px); opacity: 0; }
+    100% { transform: translateY(0);    opacity: 1; }
+  }
+
   .warning-box {
-    background: linear-gradient(160deg, rgba(35,22,70,0.98), rgba(16,10,36,0.98));
-    border-radius: 24px; width: 100%; max-width: 360px; padding: 0;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.8); overflow: hidden;
+    background: linear-gradient(165deg, #1a1238 0%, #100a24 100%);
+    border-radius: 24px;
+    width: 100%;
+    max-width: 340px;
+    padding: 0;
+    box-shadow: 0 24px 70px rgba(0,0,0,0.85), 0 0 0 1px rgba(139,92,246,0.25);
+    overflow: hidden;
     animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    border: 1px solid rgba(139,92,246,0.4);
+    border: 1px solid rgba(139,92,246,0.35);
   }
-  @keyframes slideUp { 0% { transform: translateY(50px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
-  .warning-header { background: linear-gradient(135deg, #7c3aed, #a855f7, #ec4899); padding: 25px 20px 20px; text-align: center; position: relative; overflow: hidden; }
-  .warning-icon-wrapper { width: 60px; height: 60px; background: rgba(255,255,255,0.15); border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 12px; border: 2px solid rgba(255,255,255,0.2); }
-  .warning-icon { font-size: 32px; color: #fff; }
-  .warning-title { font-size: 18px; font-weight: 900; color: #fff; margin: 0; }
-  .warning-subtitle { font-size: 12px; color: rgba(255,255,255,0.8); margin-top: 5px; }
-  .warning-body { padding: 25px 25px 15px; background: transparent; }
-  .data-group { margin-bottom: 15px; }
-  .data-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; font-size: 14px; color: #ccc; }
-  .data-row:not(:last-child) { border-bottom: 1px dashed rgba(139,92,246,0.25); }
-  .data-label { color: #aaa; font-weight: 500; }
-  .data-value { font-weight: 900; font-size: 15px; color: #fff; }
-  .data-value.highlight { color: var(--violet-light); }
-  .data-value.danger { color: var(--danger); font-size: 16px; }
-  .warning-footer { padding: 0 25px 25px; background: transparent; }
+  .warning-header {
+    background: transparent;
+    padding: 26px 20px 8px;
+    text-align: center;
+    position: relative;
+  }
+  .warning-illus {
+    width: 92px; height: 92px;
+    margin: 0 auto 14px;
+    display: flex; justify-content: center; align-items: center;
+    position: relative;
+  }
+  .warning-illus::before {
+    content: '';
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(139,92,246,0.35), rgba(139,92,246,0) 70%);
+    animation: pulseIllus 2.5s ease-in-out infinite;
+  }
+  @keyframes pulseIllus {
+    0%,100% { transform: scale(1); opacity: .7; }
+    50%     { transform: scale(1.12); opacity: 1; }
+  }
+  .warning-illus svg { position: relative; z-index: 1; }
+  .warning-title {
+    font-size: 16px; font-weight: 800;
+    color: #fff; margin: 0;
+    letter-spacing: -0.2px;
+  }
+  .warning-subtitle {
+    font-size: 11px;
+    color: #9a93b8;
+    margin-top: 4px;
+    font-weight: 500;
+  }
+  .warning-body {
+    padding: 16px 20px 8px;
+    background: transparent;
+  }
+  .data-group { margin-bottom: 4px; }
+  .data-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    font-size: 12.5px;
+    color: #ccc;
+  }
+  .data-row:not(:last-child) {
+    border-bottom: 1px solid rgba(139,92,246,0.12);
+  }
+  .data-label {
+    color: #9a93b8;
+    font-weight: 500;
+    font-size: 12px;
+  }
+  .data-value {
+    font-weight: 800;
+    font-size: 13px;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+  .data-value.highlight { color: #c4b5fd; }
+  .data-value.danger {
+    color: #f87171;
+    font-size: 13.5px;
+  }
+  .data-row.missing-row {
+    background: rgba(239,68,68,0.1);
+    border: 1px solid rgba(239,68,68,0.3);
+    border-radius: 10px;
+    padding: 9px 12px;
+    margin: 8px 0;
+  }
+  .data-row.missing-row .data-label {
+    color: #fca5a5;
+    font-weight: 700;
+  }
+  .data-row.missing-row:not(:last-child) {
+    border-bottom: 1px solid rgba(239,68,68,0.3);
+  }
+  .data-row.total-row {
+    border-top: 1px dashed rgba(139,92,246,0.35);
+    border-bottom: none;
+    margin-top: 4px;
+    padding-top: 10px;
+  }
+  .data-row.total-row .data-label {
+    color: #fff;
+    font-weight: 700;
+    font-size: 12.5px;
+  }
+  .data-row.total-row .data-value {
+    font-size: 14.5px;
+    color: #c4b5fd;
+  }
+  .warning-footer {
+    padding: 6px 20px 20px;
+    background: transparent;
+  }
   .warning-btn {
-    width: 100%; padding: 16px; border: none; border-radius: 14px;
-    font-weight: 900; font-size: 15px; cursor: pointer; text-transform: uppercase; color: #fff;
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 12.5px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: #fff;
     background: linear-gradient(135deg, #7c3aed, #a855f7, #ec4899);
-    background-size: 200% 200%; animation: btnGrad 6s ease infinite;
+    background-size: 200% 200%;
+    animation: btnGrad 6s ease infinite;
+    box-shadow: 0 4px 16px rgba(139,92,246,0.35);
   }
 
   /* ===== ACCOUNT PAGE ===== */
@@ -948,6 +1062,251 @@
     line-height: 1.5;
   }
 
+  /* ===== PROFILE STATS ROW ===== */
+  .profile-stats-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    margin-bottom: 16px;
+  }
+  .profile-stat {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 16px; padding: 14px 8px; text-align: center;
+    backdrop-filter: blur(8px); animation: cardFade .5s ease both;
+  }
+  .profile-stat-icon { font-size: 18px; margin-bottom: 4px; }
+  .profile-stat-value {
+    font-size: 18px; font-weight: 900;
+    background: linear-gradient(90deg, #c4b5fd, #f0abfc, #67e8f9);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .profile-stat-label {
+    font-size: 9px; color: var(--text-muted);
+    text-transform: uppercase; margin-top: 2px; font-weight: bold;
+  }
+
+  /* ===== VIP TIER CARD ===== */
+  .vip-tier-card {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 20px; padding: 20px; margin-bottom: 12px;
+    backdrop-filter: blur(8px); animation: cardFade .5s ease both;
+    position: relative; overflow: hidden;
+  }
+  .vip-tier-card::before {
+    content: ''; position: absolute; inset: -2px; border-radius: 20px; padding: 1px;
+    background: linear-gradient(120deg, #8b5cf6, #ec4899, #06b6d4, #8b5cf6);
+    background-size: 300% 300%; animation: borderShift 8s linear infinite;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events: none; opacity: .5;
+  }
+  .vip-tier-top {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;
+  }
+  .vip-tier-name {
+    font-size: 22px; font-weight: 900;
+    background: linear-gradient(90deg, #c4b5fd, #f0abfc, #67e8f9);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .vip-tier-badge {
+    font-size: 10px; font-weight: 900; padding: 4px 10px; border-radius: 20px;
+    background: linear-gradient(135deg, #7c3aed, #a855f7, #ec4899);
+    color: #fff;
+  }
+  .vip-tier-rail {
+    height: 10px; border-radius: 6px; overflow: hidden;
+    background: rgba(139,92,246,0.18); margin-bottom: 8px;
+  }
+  .vip-tier-fill {
+    height: 100%; width: 0%; border-radius: 6px;
+    background: linear-gradient(90deg, #7c3aed, #a855f7, #ec4899, #06b6d4);
+    background-size: 200% 200%; animation: btnGrad 6s ease infinite;
+    transition: width 1s cubic-bezier(.22,.61,.36,1);
+  }
+  .vip-tier-info {
+    display: flex; justify-content: space-between;
+    font-size: 11px; color: var(--text-muted); margin-bottom: 14px;
+  }
+  .vip-tier-perks {
+    display: flex; flex-direction: column; gap: 8px;
+    border-top: 1px solid rgba(139,92,246,0.25); padding-top: 12px;
+  }
+  .vip-perk {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: #d8cfff;
+  }
+  .vip-perk-icon { font-size: 14px; }
+
+  /* ===== LAST LOGIN + ACTIVE SESSIONS ===== */
+  .security-card {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 20px; padding: 20px; margin-bottom: 12px;
+    backdrop-filter: blur(8px); animation: cardFade .5s ease both;
+  }
+  .security-card-title {
+    font-size: 12px; color: var(--text-muted);
+    text-transform: uppercase; margin-bottom: 12px; font-weight: bold;
+  }
+  .last-login-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0; border-bottom: 1px dashed rgba(139,92,246,0.25);
+    font-size: 13px;
+  }
+  .last-login-row:last-child { border-bottom: none; }
+  .last-login-label { color: var(--text-muted); }
+  .last-login-value { color: #fff; font-weight: bold; }
+  .session-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 0; border-bottom: 1px dashed rgba(139,92,246,0.25);
+  }
+  .session-item:last-child { border-bottom: none; }
+  .session-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(139,92,246,0.3), rgba(236,72,153,0.25));
+    border: 1px solid rgba(139,92,246,0.35);
+    display: flex; justify-content: center; align-items: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .session-info { flex: 1; min-width: 0; }
+  .session-device { font-size: 13px; font-weight: bold; color: #fff; }
+  .session-meta { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+  .session-current {
+    font-size: 9px; font-weight: 900; padding: 2px 8px; border-radius: 10px;
+    background: rgba(34,197,94,0.15); color: #22c55e;
+  }
+
+  /* ===== QUICK LINKS / SHORTCUTS ===== */
+  .quick-links-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+    margin-bottom: 12px;
+  }
+  .quick-link {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 16px; padding: 14px; cursor: pointer;
+    backdrop-filter: blur(8px); animation: cardFade .5s ease both;
+    transition: border-color .25s ease, box-shadow .25s ease, transform .15s ease;
+  }
+  .quick-link:hover { border-color: rgba(139,92,246,0.55); box-shadow: 0 0 18px rgba(139,92,246,0.28); }
+  .quick-link:active { transform: scale(.97); }
+  .quick-link-icon {
+    width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+    background: linear-gradient(135deg, rgba(139,92,246,0.3), rgba(236,72,153,0.25));
+    border: 1px solid rgba(139,92,246,0.35);
+    display: flex; justify-content: center; align-items: center; font-size: 16px;
+  }
+  .quick-link-text { flex: 1; min-width: 0; }
+  .quick-link-title { font-size: 13px; font-weight: bold; color: #fff; }
+  .quick-link-sub { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+
+  /* ===== ORDER STATUS TRACKER ===== */
+  .order-tracker {
+    margin: 0 16px 14px;
+    padding: 16px 14px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    backdrop-filter: blur(8px);
+    animation: cardFade .5s ease both;
+  }
+  .order-tracker-title {
+    font-size: 11px; color: var(--text-muted);
+    text-transform: uppercase; font-weight: bold;
+    margin-bottom: 14px; letter-spacing: 0.5px;
+  }
+  .tracker-steps {
+    display: flex; align-items: center; justify-content: space-between;
+    position: relative;
+  }
+  .tracker-step {
+    display: flex; flex-direction: column; align-items: center;
+    flex: 1; position: relative; z-index: 1;
+  }
+  .tracker-dot {
+    width: 30px; height: 30px; border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    font-size: 13px; font-weight: 900;
+    background: rgba(139,92,246,0.15);
+    border: 2px solid rgba(139,92,246,0.3);
+    color: #6b6288;
+    transition: all .4s ease;
+  }
+  .tracker-step.done .tracker-dot {
+    background: linear-gradient(135deg, #7c3aed, #a855f7, #ec4899);
+    border-color: transparent; color: #fff;
+    box-shadow: 0 0 14px rgba(139,92,246,0.6);
+  }
+  .tracker-step.active .tracker-dot {
+    background: linear-gradient(135deg, #7c3aed, #a855f7, #ec4899);
+    border-color: transparent; color: #fff;
+    box-shadow: 0 0 20px rgba(236,72,153,0.8);
+    animation: trackerPulse 1.8s ease-in-out infinite;
+  }
+  @keyframes trackerPulse {
+    0%,100% { transform: scale(1); }
+    50%     { transform: scale(1.12); }
+  }
+  .tracker-label {
+    font-size: 10px; font-weight: bold;
+    color: #6b6288; margin-top: 6px; text-align: center;
+  }
+  .tracker-step.done .tracker-label,
+  .tracker-step.active .tracker-label { color: #e9e4ff; }
+  .tracker-line {
+    position: absolute; top: 15px; left: 0; right: 0; height: 2px;
+    background: rgba(139,92,246,0.2); z-index: 0;
+  }
+  .tracker-line-fill {
+    position: absolute; top: 15px; left: 15%; height: 2px;
+    background: linear-gradient(90deg, #7c3aed, #a855f7, #ec4899);
+    z-index: 0; transition: width .5s ease;
+    box-shadow: 0 0 8px rgba(139,92,246,0.7);
+  }
+
+  /* ===== ORDER COUNT BADGE ===== */
+  .order-tab { position: relative; display: inline-flex; align-items: center; gap: 6px; }
+  .order-tab-count {
+    display: inline-flex; justify-content: center; align-items: center;
+    min-width: 18px; height: 18px; padding: 0 5px;
+    border-radius: 10px; font-size: 9px; font-weight: 900;
+    background: rgba(139,92,246,0.25); color: #c4b5fd;
+    transition: all .25s ease;
+  }
+  .order-tab.active .order-tab-count {
+    background: rgba(255,255,255,0.25); color: #fff;
+  }
+
+  /* ===== EMPTY STATE ===== */
+  .empty-state {
+    text-align: center; padding: 36px 24px 30px;
+    margin: 0 16px 14px;
+    background: var(--card-bg); border: 1px dashed var(--card-border);
+    border-radius: 20px;
+    animation: cardFade .5s ease both;
+  }
+  .empty-state-illus {
+    width: 92px; height: 92px; margin: 0 auto 14px;
+    display: flex; justify-content: center; align-items: center;
+    position: relative;
+  }
+  .empty-state-illus::before {
+    content: ''; position: absolute; inset: 0; border-radius: 50%;
+    background: radial-gradient(circle, rgba(139,92,246,0.25), transparent 70%);
+    animation: pulseIllus 2.5s ease-in-out infinite;
+  }
+  .empty-state-illus svg { position: relative; z-index: 1; }
+  .empty-state-title {
+    font-size: 15px; font-weight: 800; color: #fff; margin-bottom: 6px;
+  }
+  .empty-state-desc {
+    font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-bottom: 16px;
+  }
+  .empty-state-btn {
+    padding: 12px 22px; border: none; border-radius: 12px;
+    font-weight: 800; font-size: 13px; cursor: pointer; color: #fff;
+    background: linear-gradient(135deg, #7c3aed, #a855f7, #ec4899);
+    background-size: 200% 200%; animation: btnGrad 6s ease infinite;
+    box-shadow: 0 6px 20px rgba(139,92,246,0.4);
+  }
+
 </style>
 </head>
 <body>
@@ -1104,10 +1463,19 @@
       <div class="bell-icon" onclick="gotoPage('notifications')">🔔<span id="notiBadgeOrders" class="bell-badge hidden">0</span></div>
     </div>
     <h2 style="margin: 0 0 10px 16px; font-size: 24px; font-weight: 900;" data-i18n="activeTask">Active Task</h2>
-    <div class="order-tabs">
-      <div class="order-tab active" data-i18n="taskTabAll">All Tasks</div>
-      <div class="order-tab" data-i18n="taskTabPending">Pending</div>
-      <div class="order-tab" data-i18n="taskTabCompleted">Completed</div>
+            <div class="order-tabs">
+      <div class="order-tab active" data-filter="all" onclick="setOrderFilter('all')">
+        <span data-i18n="taskTabAll">All Tasks</span>
+        <span class="order-tab-count" id="tabCountAll">0</span>
+      </div>
+      <div class="order-tab" data-filter="pending" onclick="setOrderFilter('pending')">
+        <span data-i18n="taskTabPending">Pending</span>
+        <span class="order-tab-count" id="tabCountPending">0</span>
+      </div>
+      <div class="order-tab" data-filter="completed" onclick="setOrderFilter('completed')">
+        <span data-i18n="taskTabCompleted">Completed</span>
+        <span class="order-tab-count" id="tabCountCompleted">0</span>
+      </div>
     </div>
     <div style="padding: 0;">
       <div id="activeOrderContainer"></div>
@@ -1225,6 +1593,75 @@
         <div class="acc-info-row"><span class="acc-info-label" data-i18n="vipLevel">VIP Level</span><span class="acc-info-value lime" id="accUserVip">VIP</span></div>
         <div class="acc-info-row"><span class="acc-info-label" data-i18n="totalMainPoints">Total Main Points</span><span class="acc-info-value lime">₱ <span id="accUserPoints">0</span></span></div>
       </div>
+
+      <!-- ⭐ PROFILE STATS ROW -->
+      <div class="profile-stats-row">
+        <div class="profile-stat">
+          <div class="profile-stat-icon">🧾</div>
+          <div class="profile-stat-value" id="psTotalOrders">0</div>
+          <div class="profile-stat-label" data-i18n="statTotalOrders">Orders</div>
+        </div>
+        <div class="profile-stat">
+          <div class="profile-stat-icon">✅</div>
+          <div class="profile-stat-value" id="psCompleted">0</div>
+          <div class="profile-stat-label" data-i18n="statCompleted">Completed</div>
+        </div>
+        <div class="profile-stat">
+          <div class="profile-stat-icon">💰</div>
+          <div class="profile-stat-value" id="psEarned">₱0</div>
+          <div class="profile-stat-label" data-i18n="statEarned">Earned</div>
+        </div>
+      </div>
+
+      <!-- ⭐ VIP TIER CARD -->
+      <div class="vip-tier-card">
+        <div class="vip-tier-top">
+          <div class="vip-tier-name" id="vipTierName">VIP</div>
+          <div class="vip-tier-badge" id="vipTierBadge">Member</div>
+        </div>
+        <div class="vip-tier-rail">
+          <div class="vip-tier-fill" id="vipTierFill"></div>
+        </div>
+        <div class="vip-tier-info">
+          <span><strong id="vipTierDone">0</strong> / <span id="vipTierTotal">0</span> <span data-i18n="progressTasks">tasks</span></span>
+          <span id="vipTierPercent">0%</span>
+        </div>
+        <div class="vip-tier-perks" id="vipTierPerks"></div>
+      </div>
+
+      <!-- ⭐ QUICK LINKS / SHORTCUTS -->
+      <div class="card-title-like" style="font-size:12px; color:var(--text-muted); text-transform:uppercase; margin:16px 0 10px; font-weight:bold;" data-i18n="quickShortcuts">Quick Shortcuts</div>
+      <div class="quick-links-grid">
+        <div class="quick-link" onclick="gotoPage('orders')">
+          <div class="quick-link-icon">🧾</div>
+          <div class="quick-link-text">
+            <div class="quick-link-title" data-i18n="ordersNav">ORDERS</div>
+            <div class="quick-link-sub" data-i18n="shortcutOrdersSub">View your tasks</div>
+          </div>
+        </div>
+        <div class="quick-link" onclick="gotoPage('request-record')">
+          <div class="quick-link-icon">📄</div>
+          <div class="quick-link-text">
+            <div class="quick-link-title" data-i18n="pointRequestRecord">Point Request Record</div>
+            <div class="quick-link-sub" data-i18n="shortcutPointSub">Request history</div>
+          </div>
+        </div>
+        <div class="quick-link" onclick="gotoPage('withdraw-record')">
+          <div class="quick-link-icon">💸</div>
+          <div class="quick-link-text">
+            <div class="quick-link-title" data-i18n="withdrawRequestRecord">Withdraw Request Record</div>
+            <div class="quick-link-sub" data-i18n="shortcutWithdrawSub">Withdrawal history</div>
+          </div>
+        </div>
+        <div class="quick-link" onclick="gotoPage('settings')">
+          <div class="quick-link-icon">⚙️</div>
+          <div class="quick-link-text">
+            <div class="quick-link-title" data-i18n="settings">Settings</div>
+            <div class="quick-link-sub" data-i18n="shortcutSettingsSub">Preferences</div>
+          </div>
+        </div>
+      </div>
+
             <div class="acc-card">
         <div class="acc-card-title" data-i18n="creditScore">Credit Score</div>
         <div class="acc-credit-top">
@@ -1255,7 +1692,28 @@
           <span>0</span><span>50</span><span>100</span>
         </div>
       </div>
+
+      <!-- ⭐ LAST LOGIN + ACTIVE SESSIONS -->
+      <div class="security-card">
+        <div class="security-card-title" data-i18n="securityTitle">Security</div>
+        <div class="last-login-row">
+          <span class="last-login-label" data-i18n="lastLoginLabel">Last Login</span>
+          <span class="last-login-value" id="lastLoginValue">-</span>
+        </div>
+        <div class="last-login-row">
+          <span class="last-login-label" data-i18n="deviceLabel">Device</span>
+          <span class="last-login-value" id="lastDeviceValue">-</span>
+        </div>
+        <div class="last-login-row">
+          <span class="last-login-label" data-i18n="loginCountLabel">Total Logins</span>
+          <span class="last-login-value" id="loginCountValue">0</span>
+        </div>
+        <div class="security-card-title" style="margin-top:16px;" data-i18n="activeSessionsTitle">Active Sessions</div>
+        <div id="activeSessionsList"></div>
+      </div>
+
       <div class="acc-card" style="background: rgba(139,92,246,0.12); border-color: var(--lime);">
+
         <div class="acc-card-title" style="color: var(--violet-light);" data-i18n="referralCode">Referral Code</div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
           <div style="font-size: 22px; font-weight: 900; color: #fff; letter-spacing: 2px;" id="accRefCode">-</div>
@@ -1377,21 +1835,72 @@
 <div id="insufficientModal" class="custom-alert hidden">
   <div class="warning-box">
     <div class="warning-header">
-      <div class="warning-icon-wrapper"><span class="warning-icon">⚠️</span></div>
+      <div class="warning-illus">
+        <!-- ⭐ SVG illustration: wallet + warning -->
+        <svg width="92" height="92" viewBox="0 0 92 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="walletGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#a855f7"/>
+              <stop offset="50%" stop-color="#ec4899"/>
+              <stop offset="100%" stop-color="#06b6d4"/>
+            </linearGradient>
+            <linearGradient id="coinGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fbbf24"/>
+              <stop offset="100%" stop-color="#f59e0b"/>
+            </linearGradient>
+          </defs>
+          <!-- wallet body -->
+          <rect x="16" y="34" width="60" height="40" rx="10" fill="url(#walletGrad)" opacity="0.95"/>
+          <rect x="16" y="34" width="60" height="14" rx="7" fill="#1a1238" opacity="0.35"/>
+          <!-- wallet flap -->
+          <path d="M16 46 Q16 34 26 34 L66 34 Q76 34 76 44 L76 50 L16 50 Z" fill="#1a1238" opacity="0.25"/>
+          <!-- clasp -->
+          <rect x="58" y="52" width="14" height="10" rx="4" fill="#1a1238"/>
+          <circle cx="65" cy="57" r="2.2" fill="#c4b5fd"/>
+          <!-- coins -->
+          <circle cx="30" cy="26" r="7" fill="url(#coinGrad)"/>
+          <text x="30" y="29.5" text-anchor="middle" font-size="8" font-weight="900" fill="#7c3aed">₱</text>
+          <circle cx="46" cy="20" r="5" fill="url(#coinGrad)" opacity="0.85"/>
+          <circle cx="58" cy="26" r="6" fill="url(#coinGrad)" opacity="0.9"/>
+          <!-- warning badge -->
+          <circle cx="68" cy="30" r="13" fill="#ef4444"/>
+          <circle cx="68" cy="30" r="13" fill="none" stroke="#fca5a5" stroke-width="1.5" opacity="0.6"/>
+          <text x="68" y="35" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">!</text>
+          <!-- sparkles -->
+          <circle cx="14" cy="20" r="1.6" fill="#c4b5fd"/>
+          <circle cx="82" cy="48" r="1.6" fill="#f0abfc"/>
+          <circle cx="20" cy="60" r="1.2" fill="#67e8f9"/>
+        </svg>
+      </div>
       <h3 class="warning-title" data-i18n="warningTitle">Dear customer</h3>
       <p class="warning-subtitle" data-i18n="warningSubtitle">A rare system notice</p>
     </div>
     <div class="warning-body">
       <div class="data-group">
-        <div class="data-row"><span class="data-label" data-i18n="requiredPoints">Required Points</span><span class="data-value" id="infoReqPoints">₱0.00</span></div>
-        <div class="data-row"><span class="data-label" data-i18n="currentBalance">Current Balance</span><span class="data-value" id="infoCurrentPoints">₱0.00</span></div>
+        <div class="data-row">
+          <span class="data-label" data-i18n="requiredPoints">Required Points</span>
+          <span class="data-value" id="infoReqPoints">₱0.00</span>
+        </div>
+        <div class="data-row">
+          <span class="data-label" data-i18n="currentBalance">Current Balance</span>
+          <span class="data-value" id="infoCurrentPoints">₱0.00</span>
+        </div>
       </div>
-      <div class="data-group" style="margin-top: 20px;">
-        <div class="data-row"><span class="data-label" style="color: #fca5a5;" data-i18n="missingAmount">Missing Amount</span><span class="data-value danger" id="infoMissingPoints">₱0.00</span></div>
+
+      <div class="data-row missing-row">
+        <span class="data-label" data-i18n="missingAmount">Missing Amount</span>
+        <span class="data-value danger" id="infoMissingPoints">₱0.00</span>
       </div>
-      <div class="data-group" style="margin-top: 20px;">
-        <div class="data-row"><span class="data-label" data-i18n="commissionAmount">Commission Amount</span><span class="data-value highlight" id="infoCommission">₱0.00</span></div>
-        <div class="data-row"><span class="data-label" data-i18n="totalSum">Total Sum</span><span class="data-value highlight" id="infoTotalPoints">₱0.00</span></div>
+
+      <div class="data-group">
+        <div class="data-row">
+          <span class="data-label" data-i18n="commissionAmount">Commission Amount</span>
+          <span class="data-value highlight" id="infoCommission">₱0.00</span>
+        </div>
+        <div class="data-row total-row">
+          <span class="data-label" data-i18n="totalSum">Total Sum</span>
+          <span class="data-value highlight" id="infoTotalPoints">₱0.00</span>
+        </div>
       </div>
     </div>
     <div class="warning-footer">
@@ -1413,7 +1922,37 @@
 </div>
 
 <script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbwM0fTSH3KilMBaRBTbdmHDyVN_EZxL7YdIEbhkXPbZMk2FZPFpnAZpK9pI2EyQ-JqM/exec';
+const API_URL = 'https://script.google.com/macros/library/d/11kedl__Zzy-M0awyHclQuE3FNOEBQRJ5c78f2JTYwqIdHI7GeZN_z_0s/9';
+
+// ================== Device / IP helper ==================
+async function getClientIp() {
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 2500); // ၂.၅ စက္ကန့် timeout
+    const res = await fetch('https://api.ipify.org?format=json', { signal: controller.signal });
+    clearTimeout(timer);
+    const data = await res.json();
+    return data.ip || '';
+  } catch (e) {
+    return '';
+  }
+}
+
+function getDeviceLabel() {
+  const ua = navigator.userAgent || '';
+  let os = 'Unknown';
+  if (/iPhone|iPad|iPod/.test(ua)) os = 'iOS';
+  else if (/Android/.test(ua)) os = 'Android';
+  else if (/Windows/.test(ua)) os = 'Windows';
+  else if (/Mac/.test(ua)) os = 'macOS';
+  else if (/Linux/.test(ua)) os = 'Linux';
+  let browser = 'Browser';
+  if (/Edg/.test(ua)) browser = 'Edge';
+  else if (/Chrome/.test(ua)) browser = 'Chrome';
+  else if (/Safari/.test(ua) && !/Chrome/.test(ua)) browser = 'Safari';
+  else if (/Firefox/.test(ua)) browser = 'Firefox';
+  return os + ' • ' + browser;
+}
 let CURRENT_USER = null;
 let AUTO_REFRESH_INTERVAL = null;
 let CURRENT_TASK_DATA = null;
@@ -1554,6 +2093,19 @@ const I18N = {
     greetingHello: 'Welcome back,',
     progressTitle: 'Level Progress',
     progressTasks: 'tasks',
+    statTotalOrders: 'Orders',
+    statCompleted: 'Completed',
+    statEarned: 'Earned',
+    quickShortcuts: 'Quick Shortcuts',
+    shortcutOrdersSub: 'View your tasks',
+    shortcutPointSub: 'Request history',
+    shortcutWithdrawSub: 'Withdrawal history',
+    shortcutSettingsSub: 'Preferences',
+    securityTitle: 'Security',
+    lastLoginLabel: 'Last Login',
+    deviceLabel: 'Device',
+    loginCountLabel: 'Total Logins',
+    activeSessionsTitle: 'Active Sessions',
   },
   my: {
     splashText: 'ဝင်ငွေရှာဖွေရေး အနာဂတ်မှ ကြိုဆိုပါတယ်',
@@ -1683,6 +2235,19 @@ const I18N = {
     greetingHello: 'ပြန်လည်ကြိုဆိုပါတယ်၊',
     progressTitle: 'အဆင့် တိုးတက်မှု',
     progressTasks: 'လုပ်ငန်း',
+    statTotalOrders: 'အော်ဒါများ',
+    statCompleted: 'ပြီးစီး',
+    statEarned: 'ရရှိငွေ',
+    quickShortcuts: 'အတိုကောက်လမ်းကြောင်းများ',
+    shortcutOrdersSub: 'သင့်လုပ်ငန်းများကို ကြည့်ရန်',
+    shortcutPointSub: 'တောင်းခံမှု မှတ်တမ်း',
+    shortcutWithdrawSub: 'ငွေထုတ်မှု မတ်တမ်း',
+    shortcutSettingsSub: 'ဆက်တင်များ',
+    securityTitle: 'လုံခြုံရေး',
+    lastLoginLabel: 'နောက်ဆုံးဝင်ရောက်ချိန်',
+    deviceLabel: 'စက်ပစ္စည်း',
+    loginCountLabel: 'စုစုပေါင်းဝင်ရောက်မှု',
+    activeSessionsTitle: 'လက်ရှိ session များ',
   }
 };
 
@@ -1753,8 +2318,21 @@ function loadSession() {
 function clearSession() { localStorage.removeItem(LS_KEY); }
 
 async function api(action, payload) {
-  const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(Object.assign({ action }, payload)) });
-  return await res.json();
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 20000); // ၂၀ စက္ကန့်
+  try {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify(Object.assign({ action }, payload)),
+      signal: controller.signal
+    });
+    clearTimeout(timer);
+    return await res.json();
+  } catch (e) {
+    clearTimeout(timer);
+    return { ok: false, msg: 'Network error. Please try again.' };
+  }
 }
 
 function showLogin() { document.getElementById('registerBox').classList.add('hidden'); document.getElementById('loginBox').classList.remove('hidden'); }
@@ -1762,20 +2340,28 @@ function showRegister() { document.getElementById('loginBox').classList.add('hid
 
 async function doRegister() {
   toggleLoader(true);
+  let ip = '';
+  try { ip = await getClientIp(); } catch (e) { ip = ''; }
   const data = {
     name: document.getElementById('rName').value,
     phone: document.getElementById('rPhone').value,
     password: document.getElementById('rPass').value,
     repassword: document.getElementById('rRepass').value,
     refCode: document.getElementById('rRefCode').value,
-    device: 'Mobile'
+    device: getDeviceLabel(),
+    ip: ip
   };
   const r = await api('register', data);
   toggleLoader(false);
-  if(r.ok) {
-    showToast(t('registerBtn') + ' ✓');
-    setTimeout(() => { document.getElementById('lPhone').value = data.phone; showLogin(); }, 1500);
-  } else { showToast(r.msg, true); }
+  if (r.ok) {
+    showToast(t('registerSuccess'));
+    setTimeout(() => {
+      document.getElementById('lPhone').value = data.phone;
+      showLogin();
+    }, 1500);
+  } else {
+    showToast(r.msg, true);
+  }
 }
 
 async function doLogin() {
@@ -2741,6 +3327,405 @@ applyLang = function() {
   if (CURRENT_USER) { updateGreeting(); updateProgressCard(); }
 };
 
+// ================== Profile Stats Row ==================
+function updateProfileStats() {
+  if (!CURRENT_USER) return;
+  const totalOrders = Number(CURRENT_USER.tasksTotal) || 0;
+  const completed = Number(CURRENT_USER.tasksCompleted) || 0;
+  const earned = Number(CURRENT_USER.totalCommission) || 0;
+  const el1 = document.getElementById('psTotalOrders');
+  const el2 = document.getElementById('psCompleted');
+  const el3 = document.getElementById('psEarned');
+  if (el1) el1.textContent = totalOrders;
+  if (el2) el2.textContent = completed;
+  if (el3) el3.textContent = '₱' + earned.toFixed(0);
+}
+
+// ================== VIP Tier Card ==================
+function updateVipTierCard() {
+  if (!CURRENT_USER) return;
+  const stats = calculateVipStats(CURRENT_USER.vipLevel, CURRENT_USER.totalCommission || 0);
+  const total = Number(stats.totalOrders) || 0;
+  const done = Math.min(Number(CURRENT_USER.tasksCompleted) || 0, total);
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+  const nameEl = document.getElementById('vipTierName');
+  const badgeEl = document.getElementById('vipTierBadge');
+  const fillEl = document.getElementById('vipTierFill');
+  const doneEl = document.getElementById('vipTierDone');
+  const totalEl = document.getElementById('vipTierTotal');
+  const pctEl = document.getElementById('vipTierPercent');
+  const perksEl = document.getElementById('vipTierPerks');
+
+  if (nameEl) nameEl.textContent = CURRENT_USER.vipLevel || 'VIP';
+  if (badgeEl) badgeEl.textContent = pct >= 100 ? 'Max' : 'Member';
+  if (fillEl) fillEl.style.width = pct + '%';
+  if (doneEl) doneEl.textContent = done;
+  if (totalEl) totalEl.textContent = total;
+  if (pctEl) pctEl.textContent = pct + '%';
+
+  if (perksEl) {
+    const comm = stats.commPercent || 1;
+    const isMy = currentLang === 'my';
+    perksEl.innerHTML = `
+      <div class="vip-perk"><span class="vip-perk-icon">💹</span>${isMy ? `ကော်မရှင် ${comm}%` : `Commission ${comm}%`}</div>
+      <div class="vip-perk"><span class="vip-perk-icon">📦</span>${isMy ? `အော်ဒါ ${total} ခု` : `${total} Orders`}</div>
+      <div class="vip-perk"><span class="vip-perk-icon">🎁</span>${isMy ? `ဘောနပ်စ် ₱${(stats.bonusAmount || 0).toFixed(2)}` : `Bonus ₱${(stats.bonusAmount || 0).toFixed(2)}`}</div>
+    `;
+  }
+}
+
+// ================== Last Login + Active Sessions ==================
+const LOGIN_LOG_KEY = 'commaGoLoginLog';
+
+function recordLoginActivity() {
+  try {
+    let log = JSON.parse(localStorage.getItem(LOGIN_LOG_KEY) || '[]');
+    const device = detectDevice();
+    const now = Date.now();
+    // Record current session as latest
+    log = log.filter(item => item.device !== device);
+    log.unshift({ device, ts: now, ua: navigator.userAgent });
+    log = log.slice(0, 5); // keep last 5 devices
+    localStorage.setItem(LOGIN_LOG_KEY, JSON.stringify(log));
+  } catch (e) {}
+}
+
+function detectDevice() {
+  const ua = navigator.userAgent;
+  let os = 'Unknown';
+  if (/iPhone|iPad|iPod/.test(ua)) os = 'iOS';
+  else if (/Android/.test(ua)) os = 'Android';
+  else if (/Windows/.test(ua)) os = 'Windows';
+  else if (/Mac/.test(ua)) os = 'macOS';
+  else if (/Linux/.test(ua)) os = 'Linux';
+  let browser = 'Browser';
+  if (/Chrome/.test(ua) && !/Edg/.test(ua)) browser = 'Chrome';
+  else if (/Safari/.test(ua) && !/Chrome/.test(ua)) browser = 'Safari';
+  else if (/Firefox/.test(ua)) browser = 'Firefox';
+  else if (/Edg/.test(ua)) browser = 'Edge';
+  return os + ' • ' + browser;
+}
+
+function updateSecurityCard() {
+  if (!CURRENT_USER) return;
+  let log = [];
+  try { log = JSON.parse(localStorage.getItem(LOGIN_LOG_KEY) || '[]'); } catch (e) {}
+
+  const currentDevice = detectDevice();
+  const currentEntry = log.find(item => item.device === currentDevice);
+  const lastLoginEl = document.getElementById('lastLoginValue');
+  const deviceEl = document.getElementById('lastDeviceValue');
+  const countEl = document.getElementById('loginCountValue');
+  const sessionsEl = document.getElementById('activeSessionsList');
+
+  if (lastLoginEl) {
+    lastLoginEl.textContent = currentEntry
+      ? new Date(currentEntry.ts).toLocaleString(currentLang === 'my' ? 'my-MM' : 'en-US', { dateStyle: 'medium', timeStyle: 'short' })
+      : '—';
+  }
+  if (deviceEl) deviceEl.textContent = currentDevice;
+  if (countEl) countEl.textContent = log.length;
+
+  if (sessionsEl) {
+    if (log.length === 0) {
+      sessionsEl.innerHTML = '<div style="font-size:12px;color:var(--text-muted);padding:8px 0;">No session history.</div>';
+      return;
+    }
+    sessionsEl.innerHTML = log.map(item => {
+      const isCurrent = item.device === currentDevice;
+      const timeStr = new Date(item.ts).toLocaleString(currentLang === 'my' ? 'my-MM' : 'en-US', { dateStyle: 'medium', timeStyle: 'short' });
+      const icon = /iOS|Android/.test(item.device) ? '📱' : '💻';
+      return `
+        <div class="session-item">
+          <div class="session-icon">${icon}</div>
+          <div class="session-info">
+            <div class="session-device">${item.device} ${isCurrent ? '<span class="session-current">NOW</span>' : ''}</div>
+            <div class="session-meta">${timeStr}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+}
+
+// Record login whenever enterApp is called
+const _origEnterApp_profile = enterApp;
+enterApp = function() {
+  recordLoginActivity();
+  return _origEnterApp_profile();
+};
+
+// Patch updateAccountUI so new sections refresh
+const _origUpdateAccountUI_profile = updateAccountUI;
+updateAccountUI = function() {
+  _origUpdateAccountUI_profile();
+  updateProfileStats();
+  updateVipTierCard();
+  updateSecurityCard();
+};
+
+// ================== Order Status Tracker ==================
+function renderOrderTracker(step) {
+  // step: 0 = Pending, 1 = In Progress, 2 = Completed
+  const container = document.getElementById('orderTrackerContainer');
+  if (!container) return;
+  const isMy = currentLang === 'my';
+  const labels = isMy
+    ? ['စောင့်ဆိုင်းနေဆဲ', 'လုပ်ဆောင်နေဆဲ', 'ပြီးစီးပြီး']
+    : ['Pending', 'In Progress', 'Completed'];
+  const icons = ['⏳', '⚙️', '✅'];
+  const fillPct = step === 0 ? 0 : step === 1 ? 50 : 100;
+  container.innerHTML = `
+    <div class="order-tracker">
+      <div class="order-tracker-title">${isMy ? 'အော်ဒါ အခြေအနေ' : 'Order Status'}</div>
+      <div class="tracker-steps">
+        <div class="tracker-line"></div>
+        <div class="tracker-line-fill" style="width:${fillPct}%"></div>
+        ${labels.map((lbl, i) => `
+          <div class="tracker-step ${i < step ? 'done' : ''} ${i === step ? 'active' : ''}">
+            <div class="tracker-dot">${icons[i]}</div>
+            <div class="tracker-label">${lbl}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// ================== Order Count Badges ==================
+function updateOrderCountBadges() {
+  if (!CURRENT_USER) return;
+  const inProgress = Number(CURRENT_USER.tasksInProgress) || 0;
+  const completed = Number(CURRENT_USER.tasksCompleted) || 0;
+  const total = inProgress + completed;
+
+  const set = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  };
+  set('tabCountAll', total);
+  set('tabCountPending', inProgress);
+  set('tabCountCompleted', completed);
+}
+
+// ================== Empty State Illustration ==================
+function renderEmptyState(containerId, title, desc, btnLabel, btnAction) {
+  const c = document.getElementById(containerId);
+  if (!c) return;
+  c.innerHTML = `
+    <div class="empty-state">
+      <div class="empty-state-illus">
+        <svg width="92" height="92" viewBox="0 0 92 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="emptyGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#a855f7"/>
+              <stop offset="50%" stop-color="#ec4899"/>
+              <stop offset="100%" stop-color="#06b6d4"/>
+            </linearGradient>
+          </defs>
+          <rect x="20" y="26" width="52" height="44" rx="10" fill="url(#emptyGrad)" opacity="0.9"/>
+          <rect x="20" y="26" width="52" height="12" rx="6" fill="#1a1238" opacity="0.35"/>
+          <line x1="30" y1="48" x2="62" y2="48" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+          <line x1="30" y1="56" x2="54" y2="56" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+          <circle cx="68" cy="22" r="9" fill="#1a1238" stroke="url(#emptyGrad)" stroke-width="2"/>
+          <text x="68" y="26" text-anchor="middle" font-size="11" font-weight="900" fill="#c4b5fd">+</text>
+          <circle cx="16" cy="20" r="1.5" fill="#c4b5fd"/>
+          <circle cx="82" cy="60" r="1.5" fill="#f0abfc"/>
+        </svg>
+      </div>
+      <div class="empty-state-title">${title}</div>
+      <div class="empty-state-desc">${desc}</div>
+      ${btnLabel ? `<button class="empty-state-btn" onclick="${btnAction}">${btnLabel}</button>` : ''}
+    </div>
+  `;
+}
+
+// Patch renderOrders + fetchCompletedTasks so new UI is applied
+const _origRenderOrders_orders = renderOrders;
+renderOrders = function() {
+  return _origRenderOrders_orders().then(() => {
+    if (CURRENT_USER && CURRENT_USER.tasksInProgress > 0) {
+      // Active order -> Pending (step 0) because user hasn't confirmed yet
+      if (!document.getElementById('orderTrackerContainer')) {
+        const trackerHost = document.createElement('div');
+        trackerHost.id = 'orderTrackerContainer';
+        const btn = document.getElementById('btnConfirmOrder');
+        if (btn && btn.parentNode) btn.parentNode.insertBefore(trackerHost, btn);
+      }
+      renderOrderTracker(0);
+    } else {
+      const host = document.getElementById('orderTrackerContainer');
+      if (host) host.innerHTML = '';
+      // Empty state for active orders
+      renderEmptyState(
+        'activeOrderContainer',
+        currentLang === 'my' ? 'လက်ရှိအော်ဒါ မရှိပါ' : 'No Active Orders',
+        currentLang === 'my' ? 'အော်ဒါစတင်ယူဖို့ VIP စာမျက်နှာသို့ သွားပါ။' : 'Go to the VIP page to start taking orders.',
+        currentLang === 'my' ? 'VIP စာမျက်နှာသို့' : 'Go to VIP Page',
+        "gotoPage('vip')"
+      );
+    }
+    updateOrderCountBadges();
+  });
+};
+
+const _origFetchCompletedTasks_orders = fetchCompletedTasks;
+fetchCompletedTasks = function() {
+  return _origFetchCompletedTasks_orders().then(() => {
+    const c = document.getElementById('completedOrderContainer');
+    if (c && !c.innerHTML.trim()) {
+      renderEmptyState(
+        'completedOrderContainer',
+        currentLang === 'my' ? 'ပြီးစီးသော အော်ဒါ မရှိသေးပါ' : 'No Completed Orders',
+        currentLang === 'my' ? 'လုပ်ငန်းများ ပြီးစီးပြီးနောက် ဒီမှာ ပေါ်လာမည်။' : 'Your completed orders will appear here.',
+        '', ''
+      );
+    }
+    updateOrderCountBadges();
+  });
+};
+
+// Patch updateUI so badges refresh with every data sync
+const _origUpdateUI_orders = updateUI;
+updateUI = function() {
+  _origUpdateUI_orders();
+  updateOrderCountBadges();
+};
+
+// Patch applyLang so tab labels keep their badge counts
+const _origApplyLang_orders = applyLang;
+applyLang = function() {
+  // Temporarily store badge values
+  const allEl = document.getElementById('tabCountAll');
+  const pendEl = document.getElementById('tabCountPending');
+  const compEl = document.getElementById('tabCountCompleted');
+  const allVal = allEl ? allEl.textContent : '0';
+  const pendVal = pendEl ? pendEl.textContent : '0';
+  const compVal = compEl ? compEl.textContent : '0';
+
+  _origApplyLang_orders();
+
+  // Re-apply badges (because applyLang overwrote textContent)
+  document.querySelectorAll('.order-tab').forEach((tab, i) => {
+    const val = i === 0 ? allVal : i === 1 ? pendVal : compVal;
+    let badge = tab.querySelector('.order-tab-count');
+    if (!badge) {
+      badge = document.createElement('span');
+      badge.className = 'order-tab-count';
+      badge.id = i === 0 ? 'tabCountAll' : i === 1 ? 'tabCountPending' : 'tabCountCompleted';
+      tab.appendChild(badge);
+    }
+    badge.textContent = val;
+  });
+};
+
+// ================== Orders Tab Filter ==================
+let CURRENT_ORDER_FILTER = 'all'; // 'all' | 'pending' | 'completed'
+
+function setOrderFilter(filter) {
+  CURRENT_ORDER_FILTER = filter;
+
+  // Update active tab
+  document.querySelectorAll('#page-orders .order-tab').forEach(tab => {
+    tab.classList.toggle('active', tab.getAttribute('data-filter') === filter);
+  });
+
+  applyOrderFilter();
+}
+
+function applyOrderFilter() {
+  const activeContainer = document.getElementById('activeOrderContainer');
+  const completedContainer = document.getElementById('completedOrderContainer');
+  const btnConfirm = document.getElementById('btnConfirmOrder');
+  const trackerHost = document.getElementById('orderTrackerContainer');
+
+  const showPending = CURRENT_ORDER_FILTER === 'all' || CURRENT_ORDER_FILTER === 'pending';
+  const showCompleted = CURRENT_ORDER_FILTER === 'all' || CURRENT_ORDER_FILTER === 'completed';
+
+  // Show/hide active order block
+  if (activeContainer) {
+    activeContainer.style.display = showPending ? '' : 'none';
+  }
+  if (btnConfirm) {
+    if (showPending) {
+      btnConfirm.classList.toggle('hidden', !(CURRENT_USER && CURRENT_USER.tasksInProgress > 0));
+    } else {
+      btnConfirm.classList.add('hidden');
+    }
+  }
+  if (trackerHost) {
+    trackerHost.style.display = showPending ? '' : 'none';
+  }
+
+  // Show/hide completed block
+  if (completedContainer) {
+    completedContainer.style.display = showCompleted ? '' : 'none';
+  }
+
+  // If Pending tab and no active order -> show empty state
+  if (CURRENT_ORDER_FILTER === 'pending' && activeContainer && (!CURRENT_USER || !(CURRENT_USER.tasksInProgress > 0))) {
+    renderEmptyState(
+      'activeOrderContainer',
+      currentLang === 'my' ? 'စောင့်ဆိုင်းနေသော အော်ဒါ မရှိပါ' : 'No Pending Orders',
+      currentLang === 'my' ? 'အော်ဒါစတင်ယူဖို့ VIP စာမျက်နှာသို့ သွားပါ။' : 'Go to the VIP page to start taking orders.',
+      currentLang === 'my' ? 'VIP စာမျက်နှာသို့' : 'Go to VIP Page',
+      "gotoPage('vip')"
+    );
+  }
+
+  // If Completed tab and no completed orders -> show empty state
+  if (CURRENT_ORDER_FILTER === 'completed' && completedContainer && !completedContainer.querySelector('.order-card')) {
+    renderEmptyState(
+      'completedOrderContainer',
+      currentLang === 'my' ? 'ပြီးစီးသော အော်ဒါ မရှိသေးပါ' : 'No Completed Orders',
+      currentLang === 'my' ? 'လုပ်ငန်းများ ပြီးစီးပြီးနောက် ဒီမှာ ပေါ်လာမည်။' : 'Your completed orders will appear here.',
+      '', ''
+    );
+  }
+
+  // If All tab and no active orders -> show active empty state
+  if (CURRENT_ORDER_FILTER === 'all' && activeContainer && (!CURRENT_USER || !(CURRENT_USER.tasksInProgress > 0))) {
+    renderEmptyState(
+      'activeOrderContainer',
+      currentLang === 'my' ? 'လက်ရှိအော်ဒါ မရှိပါ' : 'No Active Orders',
+      currentLang === 'my' ? 'အော်ဒါစတင်ယူဖို့ VIP စာမျက်နှာသို့ သွားပါ။' : 'Go to the VIP page to start taking orders.',
+      currentLang === 'my' ? 'VIP စာမျက်နှာသို့' : 'Go to VIP Page',
+      "gotoPage('vip')"
+    );
+  }
+}
+
+// Patch renderOrders so filter applies after render
+const _origRenderOrders_filter = renderOrders;
+renderOrders = function() {
+  return _origRenderOrders_filter().then(() => {
+    applyOrderFilter();
+    updateOrderCountBadges();
+  });
+};
+
+// Patch fetchCompletedTasks so filter applies after render
+const _origFetchCompletedTasks_filter = fetchCompletedTasks;
+fetchCompletedTasks = function() {
+  return _origFetchCompletedTasks_filter().then(() => {
+    applyOrderFilter();
+    updateOrderCountBadges();
+  });
+};
+
+// Patch gotoPage so filter resets to 'all' when entering orders page
+const _origGotoPage_filter = gotoPage;
+gotoPage = function(pageName) {
+  if (pageName === 'orders') {
+    CURRENT_ORDER_FILTER = 'all';
+    document.querySelectorAll('#page-orders .order-tab').forEach(tab => {
+      tab.classList.toggle('active', tab.getAttribute('data-filter') === 'all');
+    });
+  }
+  return _origGotoPage_filter(pageName);
+};
+
 // Attach ripple + initialize on DOM ready
 window.addEventListener('DOMContentLoaded', () => {
   attachRipple();
@@ -2755,6 +3740,9 @@ window.addEventListener('DOMContentLoaded', () => {
   showSkeletonOrders();
 updateGreeting();
 updateProgressCard(); 
+updateProfileStats();
+updateVipTierCard();
+updateSecurityCard();
   setTimeout(() => {
     const splash = document.getElementById('splashScreen');
     if(splash) {
