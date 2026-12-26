@@ -801,15 +801,7 @@
   }
 
   /* ===== Responsive ===== */
-  @media (min-width: 768px) {
-    .app { max-width: 720px; }
-    .qa-grid { grid-template-columns: repeat(4, 1fr); }
-  }
-  @media (min-width: 1024px) {
-    .app { max-width: 900px; }
-    .qa-grid { grid-template-columns: repeat(4, 1fr); }
-    .bottom-nav { max-width: 900px; left: 50%; transform: translateX(-50%); border-left: 1px solid rgba(139,92,246,0.35); border-right: 1px solid rgba(139,92,246,0.35); border-radius: 12px 12px 0 0; }
-  }
+  @media (min-width: 768px) { .qa-grid { grid-template-columns: repeat(4, 1fr); } }
   @media (max-width: 360px) {
     .hbc-amount { font-size: 30px; }
     .qa-text { font-size: 9px; }
@@ -819,6 +811,40 @@
     .bottom-nav { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
     html, body { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
   }
+
+  /* ===== PHASE 6: DISTINCT DEVICE EXPERIENCES ===== */
+  body.device-mobile .app{width:100%;max-width:640px;margin:0 auto;}
+  body.device-mobile .bottom-nav{left:0;right:0;width:100%;max-width:640px;margin:0 auto;}
+  body.device-tablet{padding-bottom:0!important;}
+  body.device-tablet .app{width:100%;max-width:none;margin:0;min-height:100vh;padding-top:76px;padding-bottom:28px;}
+  body.device-tablet .bottom-nav{position:fixed;top:0;bottom:auto;left:0;right:0;width:100%;max-width:none;height:66px;padding:8px 5%;justify-content:center;gap:clamp(18px,5vw,64px);border-top:0;border-bottom:1px solid rgba(139,92,246,.35);border-radius:0;background:rgba(14,9,30,.97);transform:none;}
+  body.device-tablet .nav-item{min-width:78px;flex-direction:row;gap:8px;padding:10px 14px;border-radius:12px;}
+  body.device-tablet .nav-item.active{background:rgba(139,92,246,.18);}
+  body.device-tablet .nav-icon{font-size:18px;}
+  body.device-tablet .nav-text{font-size:11px;}
+  body.device-tablet .page{max-width:1100px;margin:0 auto;padding-left:22px;padding-right:22px;}
+  body.device-tablet .top-header{padding:22px 24px 14px;}
+  body.device-tablet .home-balance-card,body.device-tablet .home-carousel,body.device-tablet .task-reminder{margin-left:22px;margin-right:22px;}
+  body.device-tablet .qa-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+  body.device-tablet .noti-page,body.device-tablet .record-page,body.device-tablet .settings-page,body.device-tablet .support-page{max-width:1000px;margin:0 auto;}
+  body.device-desktop{padding-bottom:0!important;}
+  body.device-desktop .app{width:100%;max-width:none;margin:0;min-height:100vh;padding:0 0 0 224px;}
+  body.device-desktop .bottom-nav{position:fixed;top:0;bottom:0;left:0;right:auto;width:224px;max-width:none;height:100vh;padding:28px 14px;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:10px;border-top:0;border-right:1px solid rgba(139,92,246,.35);border-radius:0;background:rgba(14,9,30,.98);transform:none;}
+  body.device-desktop .bottom-nav:before{content:'CommaGo';display:block;color:#fff;font-size:23px;font-weight:900;letter-spacing:.4px;padding:8px 14px 24px;}
+  body.device-desktop .nav-item{flex-direction:row;justify-content:flex-start;gap:14px;padding:14px 16px;border-radius:12px;}
+  body.device-desktop .nav-item.active{background:rgba(139,92,246,.2);box-shadow:inset 3px 0 var(--violet-light);}
+  body.device-desktop .nav-icon{font-size:20px;width:24px;text-align:center;}
+  body.device-desktop .nav-text{font-size:12px;letter-spacing:.5px;}
+  body.device-desktop .page{max-width:1440px;margin:0 auto;padding-left:36px;padding-right:36px;}
+  body.device-desktop .top-header{padding:28px 36px 18px;}
+  body.device-desktop .home-balance-card,body.device-desktop .home-carousel,body.device-desktop .task-reminder{margin-left:36px;margin-right:36px;}
+  body.device-desktop .qa-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+  body.device-desktop .home-balance-card{max-width:none;}
+  body.device-desktop .noti-page,body.device-desktop .record-page,body.device-desktop .settings-page,body.device-desktop .support-page{max-width:1280px;margin:0 auto;}
+  body.device-desktop #page-home .home-balance-card{min-height:210px;}
+  body.device-desktop .bottom-nav .nav-item{width:100%;}
+  @media(max-width:767px){body.device-mobile .app{padding-bottom:0;}}
+
   /* ===== HOME CAROUSEL ===== */
   .home-carousel {
     margin: 16px;
@@ -1307,6 +1333,48 @@
     box-shadow: 0 6px 20px rgba(139,92,246,0.4);
   }
 
+  /* ===== ANNOUNCEMENT TICKER ===== */
+  .ann-ticker {
+    margin: 16px 16px 0;
+    height: 40px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(124,58,237,0.25), rgba(236,72,153,0.2), rgba(6,182,212,0.2));
+    border: 1px solid rgba(139,92,246,0.45);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(139,92,246,0.3);
+    animation: cardFade .5s ease both;
+  }
+  .ann-ticker-icon {
+    flex-shrink: 0; padding: 0 10px 0 14px;
+    font-size: 16px;
+    animation: pulseIllus 2s ease-in-out infinite;
+  }
+  .ann-ticker-mask {
+    flex: 1; overflow: hidden; position: relative; height: 100%;
+  }
+  .ann-ticker-track {
+    position: absolute; white-space: nowrap;
+    display: inline-flex; align-items: center; height: 100%;
+    animation: annScroll 20s linear infinite;
+    will-change: transform;
+  }
+  .ann-ticker-track:hover { animation-play-state: paused; }
+  .ann-ticker-text {
+    font-size: 13px; font-weight: bold; color: #e9e4ff;
+    padding: 0 40px;
+  }
+  .ann-ticker-text::after {
+    content: '✦'; margin-left: 40px; opacity: .5;
+  }
+  @keyframes annScroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+
 </style>
 </head>
 <body>
@@ -1359,6 +1427,14 @@
     <div class="top-header">
       <div class="logo">CommaGo</div>
       <div class="bell-icon" onclick="gotoPage('notifications')">🔔<span id="notiBadge" class="bell-badge hidden">0</span></div>
+    </div>
+
+    <!-- ⭐ ANNOUNCEMENT TICKER -->
+    <div id="annTicker" class="ann-ticker hidden">
+      <div class="ann-ticker-icon">📢</div>
+      <div class="ann-ticker-mask">
+        <div class="ann-ticker-track" id="annTickerTrack"></div>
+      </div>
     </div>
 
     <!-- ⭐ GREETING HEADER -->
@@ -1921,8 +1997,59 @@
   </div>
 </div>
 
+// ================== Announcement Ticker ==================
+async function loadAnnouncementTicker() {
+  try {
+    const r = await api('getAnnouncements', {});
+    if (!r || !r.ok || !r.list || r.list.length === 0) {
+      document.getElementById('annTicker').classList.add('hidden');
+      return;
+    }
+    const isMy = currentLang === 'my';
+    const texts = r.list
+      .map(a => (isMy ? a.text_my || a.text_en : a.text_en || a.text_my))
+      .filter(t => t && t.trim());
+    if (texts.length === 0) {
+      document.getElementById('annTicker').classList.add('hidden');
+      return;
+    }
+    const track = document.getElementById('annTickerTrack');
+    // Duplicate twice for seamless loop
+    const html = texts.map(t => `<span class="ann-ticker-text">${t}</span>`).join('');
+    track.innerHTML = html + html;
+    // Adjust speed by content length (approx)
+    const duration = Math.max(15, texts.join(' ').length * 0.3);
+    track.style.animationDuration = duration + 's';
+    document.getElementById('annTicker').classList.remove('hidden');
+  } catch (e) {
+    document.getElementById('annTicker').classList.add('hidden');
+  }
+}
+
+// Load on app start + refresh with auto-refresh
+const _origEnterApp_ticker = enterApp;
+enterApp = function() {
+  _origEnterApp_ticker();
+  loadAnnouncementTicker();
+};
+
+// Reload when language changes
+const _origApplyLang_ticker = applyLang;
+applyLang = function() {
+  _origApplyLang_ticker();
+  if (CURRENT_USER) loadAnnouncementTicker();
+};
+
+// Refresh every 60 seconds with data sync
+const _origFetchLatestData_ticker = fetchLatestData;
+fetchLatestData = function() {
+  const p = _origFetchLatestData_ticker();
+  if (Math.random() < 0.15) loadAnnouncementTicker(); // ~1 in 7 refreshes
+  return p;
+};
+
 <script>
-const API_URL = 'https://script.google.com/macros/library/d/11kedl__Zzy-M0awyHclQuE3FNOEBQRJ5c78f2JTYwqIdHI7GeZN_z_0s/9';
+const API_URL = 'https://script.google.com/macros/s/AKfycbwM0fTSH3KilMBaRBTbdmHDyVN_EZxL7YdIEbhkXPbZMk2FZPFpnAZpK9pI2EyQ-JqM/exec';
 
 // ================== Device / IP helper ==================
 async function getClientIp() {
@@ -2319,20 +2446,22 @@ function clearSession() { localStorage.removeItem(LS_KEY); }
 
 async function api(action, payload) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 20000); // ၂၀ စက္ကန့်
+  const timer = setTimeout(() => controller.abort(), 20000);
   try {
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify(Object.assign({ action }, payload)),
-      signal: controller.signal
-    });
+    const request = Object.assign({ action }, payload || {});
+    if (CURRENT_USER && CURRENT_USER.sessionToken && !['login','register'].includes(action)) request.sessionToken = CURRENT_USER.sessionToken;
+    const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(request), signal: controller.signal });
     clearTimeout(timer);
-    return await res.json();
-  } catch (e) {
-    clearTimeout(timer);
-    return { ok: false, msg: 'Network error. Please try again.' };
-  }
+    const result = await res.json();
+    if (result && result.code === 'AUTH_REQUIRED' && CURRENT_USER) {
+      CURRENT_USER = null; clearSession();
+      if (AUTO_REFRESH_INTERVAL) clearInterval(AUTO_REFRESH_INTERVAL);
+      const app = document.getElementById('appWrap'), auth = document.getElementById('authWrap');
+      if (app) app.classList.add('hidden'); if (auth) auth.classList.remove('hidden');
+      showLogin(); showToast('Session expired. Please log in again.', true);
+    }
+    return result;
+  } catch (e) { clearTimeout(timer); return { ok: false, msg: 'Network error. Please try again.' }; }
 }
 
 function showLogin() { document.getElementById('registerBox').classList.add('hidden'); document.getElementById('loginBox').classList.remove('hidden'); }
@@ -2366,16 +2495,27 @@ async function doRegister() {
 
 async function doLogin() {
   toggleLoader(true);
-  const phone = document.getElementById('lPhone').value;
+  const phone = document.getElementById('lPhone').value.trim();
   const password = document.getElementById('lPass').value;
-  const r = await api('login', { phone, password });
+  let ip = ''; try { ip = await getClientIp(); } catch (e) {}
+  const r = await api('login', { phone, password, ip, device: getDeviceLabel() });
   toggleLoader(false);
   if (r.ok) {
-    CURRENT_USER = { userId: r.userId, name: r.name, phone: phone, points: r.points, vipLevel: r.vipLevel, creditScore: r.creditScore };
-    saveSession(CURRENT_USER);
-    enterApp();
+    CURRENT_USER = { userId: r.userId, name: r.name, phone: phone, points: r.points, vipLevel: r.vipLevel, creditScore: r.creditScore, sessionToken: r.sessionToken, sessionExpiresAt: r.sessionExpiresAt, sessionId: r.sessionId };
+    saveSession(CURRENT_USER); enterApp();
   } else { showToast(r.msg, true); }
 }
+
+// Device-class layout selector: three intentionally different navigation/layout systems.
+function applyDeviceLayout(){
+  var w=window.innerWidth||document.documentElement.clientWidth||360;
+  var cls=w<768?'device-mobile':(w<1100?'device-tablet':'device-desktop');
+  document.body.classList.remove('device-mobile','device-tablet','device-desktop');
+  document.body.classList.add(cls);
+  document.documentElement.setAttribute('data-device-layout',cls.replace('device-',''));
+}
+window.addEventListener('resize',applyDeviceLayout,{passive:true});
+applyDeviceLayout();
 
 // ================== Navigation ==================
 function enterApp() {
@@ -2967,7 +3107,8 @@ function startAutoRefresh() {
   AUTO_REFRESH_INTERVAL = setInterval(fetchLatestData, 10000);
 }
 
-function logout() {
+async function logout() {
+  if (CURRENT_USER && CURRENT_USER.sessionToken) { try { await api('logout', { userId: CURRENT_USER.userId }); } catch (e) {} }
   CURRENT_USER = null; clearSession();
   if (AUTO_REFRESH_INTERVAL) clearInterval(AUTO_REFRESH_INTERVAL);
   document.getElementById('appWrap').classList.add('hidden');
@@ -3755,8 +3896,8 @@ updateSecurityCard();
   setTimeout(() => {
     toggleLoader(false);
     const saved = loadSession();
-    if (saved) { CURRENT_USER = saved; enterApp(); }
-    else { document.getElementById('authWrap').classList.remove('hidden'); }
+    if (saved && saved.sessionToken) { CURRENT_USER = saved; enterApp(); }
+    else { clearSession(); document.getElementById('authWrap').classList.remove('hidden'); }
   }, 1000);
 });
 </script>
